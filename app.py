@@ -38,6 +38,21 @@ def test_claims():
     return [json.loads(x) for x in (ROOT / "data/test/claims_test.jsonl").read_text().splitlines()]
 
 
+def show_answer(a: dict):
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Recommended action", a.get("recommended_action", "-"))
+    c2.metric("Confidence", a.get("confidence", "-"))
+    c3.metric("Human review needed", "Yes" if a.get("human_review_needed") else "No")
+    st.write(a.get("summary", ""))
+    if a.get("information_gaps"):
+        st.markdown("**Information gaps**")
+        st.dataframe(a["information_gaps"], hide_index=True)
+    if a.get("rejectable_parts"):
+        st.markdown("**Rejectable / deductible parts**")
+        st.dataframe(a["rejectable_parts"], hide_index=True)
+    st.write(a.get("answer_to_question", ""))
+
+
 tab_review, tab_kb = st.tabs(["Review a claim", "Knowledge base"])
 
 with tab_review:
@@ -76,19 +91,7 @@ with tab_review:
                 with st.expander(f"{p['id']}  (RRF score {p['score']})"):
                     st.text(p["text"])
         st.subheader("3. Assistant answer")
-        a = res["answer"]
-        c1, c2, c3 = st.columns(3)
-        c1.metric("Recommended action", a.get("recommended_action", "-"))
-        c2.metric("Confidence", a.get("confidence", "-"))
-        c3.metric("Human review needed", "Yes" if a.get("human_review_needed") else "No")
-        st.write(a.get("summary", ""))
-        if a.get("information_gaps"):
-            st.markdown("**Information gaps**")
-            st.dataframe(a["information_gaps"], hide_index=True)
-        if a.get("rejectable_parts"):
-            st.markdown("**Rejectable / deductible parts**")
-            st.dataframe(a["rejectable_parts"], hide_index=True)
-        st.write(a.get("answer_to_question", ""))
+        show_answer(res["answer"])
         st.caption(f"Retrieval + checks latency {res['latency_s']} s  ·  prompt size ~{res['prompt_chars'] // 4:,} tokens")
 
         st.subheader("4. Try it in ChatGPT (no API key)")
@@ -97,7 +100,12 @@ with tab_review:
         st.code(res["system_prompt"] + "\n\n" + res["user_prompt"], language="markdown")
         reply = st.text_area("Paste ChatGPT's JSON reply here", height=120)
         if reply.strip():
-            st.json(parse_json(reply))
+            st.markdown("#### ChatGPT's review")
+            show_answer(parse_json(reply))
+        truth = next((c["decision"] for c in test_claims() if c["claim_id"] == claim.get("claim_id")), None)
+        if truth:
+            with st.expander("Compare with the expert underwriter's actual decision (answer key)"):
+                st.json(truth)
 
 with tab_kb:
     kb = load_claims()

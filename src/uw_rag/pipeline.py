@@ -4,6 +4,7 @@
    -> 3. hybrid retrieval of precedents and policy clauses
    -> 4. grounded, structured LLM answer (or an offline draft when no LLM is configured)
 """
+import html
 import json
 import re
 import time
@@ -50,11 +51,24 @@ def review(claim: dict, question: str = DEFAULT_QUESTION, k: int = 5, use_llm: b
 
 
 def parse_json(raw: str) -> dict:
-    m = re.search(r"\{.*\}", raw, re.S)
-    try:
-        return json.loads(m.group(0)) if m else {"answer_to_question": raw}
-    except json.JSONDecodeError:
-        return {"answer_to_question": raw}
+    """Parse an LLM reply into a dict. Tolerates what copy/paste from a chat UI adds:
+    ```json fences, HTML entities (&#x20;), backslash line-continuations, escaped quotes,
+    and the real object wrapped inside another object."""
+    text = html.unescape(raw).replace(" ", " ")
+    text = re.sub(r"```(?:json)?", "", text)
+    text = re.sub(r"\\+[ \t]*\r?\n", "\n", text)          # trailing backslash continuations
+    decoder, best = json.JSONDecoder(strict=False), None
+    for variant in (text, text.replace('\\"', '"')):
+        for m in re.finditer(r"\{", variant):                # try every '{' and keep the richest object
+            try:
+                obj, _ = decoder.raw_decode(variant, m.start())
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict) and (best is None or len(obj) > len(best)):
+                best = obj
+        if best and len(best) > 1:
+            return best
+    return best or {"answer_to_question": raw}
 
 
 def offline_answer(checks, precedents) -> dict:
