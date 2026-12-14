@@ -23,6 +23,33 @@ st.paragraph_format.space_after = Pt(4)
 NAVY = RGBColor(0x1F, 0x4E, 0x79)
 
 
+def add_link(par, url, text):
+    """Real clickable hyperlink (python-docx has no high-level API for this)."""
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    r_id = par.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), r_id)
+    run = OxmlElement("w:r")
+    rpr = OxmlElement("w:rPr")
+    for tag, val in (("w:color", "0563C1"), ("w:u", "single")):
+        el = OxmlElement(tag)
+        el.set(qn("w:val"), val)
+        rpr.append(el)
+    run.append(rpr)
+    t = OxmlElement("w:t")
+    t.text = text
+    t.set(qn("xml:space"), "preserve")
+    run.append(t)
+    link.append(run)
+    par._p.append(link)
+
+
+LIVE = "https://health-insurance-underwriting-rag-assistant-2s45qodkp5sakhksf6.streamlit.app"
+REPO = "https://github.com/vijayramaratinam-crypto/health-insurance-underwriting-rag-assistant"
+
+
 def H(text, level=1):
     h = doc.add_heading(text, level)
     for r in h.runs:
@@ -79,6 +106,13 @@ t = doc.add_paragraph()
 t.alignment = WD_ALIGN_PARAGRAPH.CENTER
 t.add_run("Solution Design Document  |  Assignment - Generative AI: Pre-Trained Models\n"
           "Job: Insurance Underwriter (Health)  |  Task: review submitted documents and list information gaps").italic = True
+for label, url in (("Live demo (no setup): ", LIVE), ("Repository: ", REPO)):
+    lp = doc.add_paragraph()
+    lp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    lp.paragraph_format.space_after = Pt(0)
+    lp.add_run(label).bold = True
+    add_link(lp, url, url)
+doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
 # ---------------------------------------------------------------- 1
 H("1. Executive summary")
@@ -261,7 +295,8 @@ P("Prompt engineering plus RAG over expert precedents, backed by simple code che
   "of the reading, cross-checking and drafting for claim review, while keeping every statement traceable to a policy clause "
   "or past decision. The human underwriter stays in control of the decision. Next steps: real de-identified data, OCR "
   "intake, Azure OpenAI deployment, LLM-as-judge faithfulness scoring, and a feedback loop that adds every reviewed claim to the KB.")
-P("Live demo (no setup): https://health-insurance-underwriting-rag-assistant-2s45qodkp5sakhksf6.streamlit.app\nRepository: github.com/vijayramaratinam-crypto/health-insurance-underwriting-rag-assistant", None)
+for label, url in (("Live demo (no setup): ", LIVE), ("Repository: ", REPO)):
+    add_link(P("", bold_lead=label), url, url)
 
 # ---------------------------------------------------------------- Appendix
 doc.add_page_break()
