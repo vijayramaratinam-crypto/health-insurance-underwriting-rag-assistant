@@ -96,8 +96,8 @@ with tab_review:
         q = st.selectbox("Question", SAMPLE_QUESTIONS)
         q = st.text_input("Edit the question if you like", value=q)
         mode = llm.provider()
-        st.info(f"LLM mode: **{mode}**" + ("  -  no API key needed: copy the prompt into ChatGPT below."
-                                            if mode == "offline" else ""))
+        st.info(f"LLM: **{mode}**" + (f" · model/deployment **{llm.model_name()}** (called automatically)" if mode != "offline"
+                                       else " · no API key set: copy the prompt into ChatGPT below."))
         go = st.button("Review claim", type="primary")
 
     if go or (qp.get("run") and "res" not in st.session_state):
@@ -116,6 +116,12 @@ with tab_review:
                     st.text(p["text"])
         st.subheader("3. Assistant answer" if res["provider"] != "offline" else "3. Rules-only draft (no LLM used)")
         show_answer(res["answer"])
+        if res["provider"] != "offline" and not res["answer"].get("summary", "").startswith("LLM call failed"):
+            cc0 = citation_check(res["answer"], res)
+            if cc0["invalid_claim_ids"] or cc0["invalid_clauses"]:
+                st.error(f"Citation check: NOT in context: {cc0['invalid_claim_ids'] + cc0['invalid_clauses']}")
+            elif cc0["citations"]:
+                st.success(f"Citation check: all {cc0['citations']} cited clauses / past claims exist in the context given.")
         st.caption(f"Retrieval + checks latency {res['latency_s']} s  ·  prompt size ~{res['prompt_chars'] // 4:,} tokens")
 
         st.subheader("4. Try it in ChatGPT (no API key)")

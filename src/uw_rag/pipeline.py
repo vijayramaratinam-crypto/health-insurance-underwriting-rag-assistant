@@ -41,8 +41,12 @@ def review(claim: dict, question: str = DEFAULT_QUESTION, k: int = 5, use_llm: b
     if llm.provider() == "offline" or not use_llm:
         answer = offline_answer(checks, precedents)
     else:
-        raw = llm.chat(prompts.SYSTEM, user)
-        answer = parse_json(raw)
+        try:
+            answer = parse_json(llm.chat(prompts.SYSTEM, user))
+        except Exception as e:  # bad key, wrong deployment name, network... fall back, don't crash
+            answer = offline_answer(checks, precedents)
+            answer["summary"] = (f"LLM call failed ({type(e).__name__}: {str(e)[:300]}). Check the values in .env. "
+                                 "Showing the rules-only draft; you can still use the ChatGPT copy-paste below.")
     return {"claim_id": claim.get("claim_id"), "answer": answer, "prechecks": checks, "query": query,
             "precedents": [{"id": p["id"], "score": p["score"], "text": p["text"], "contrast": p.get("contrast", False)}
                            for p in precedents],

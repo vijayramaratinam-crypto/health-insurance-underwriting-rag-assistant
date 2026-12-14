@@ -1,6 +1,6 @@
 """One thin LLM client for several providers, all through the OpenAI-compatible Chat API.
 
-Set in .env:  LLM_PROVIDER = openai | azure | gemini | anthropic | ollama | offline
+Set in .env:  LLM_PROVIDER = azure | openai | gemini | ollama | anthropic | offline
               LLM_MODEL    = model / deployment name   (defaults below)
               plus the provider's API key variable.
 """
@@ -8,7 +8,7 @@ import os
 
 DEFAULTS = {
     "openai": ("OPENAI_API_KEY", None, "gpt-4o-mini"),
-    "gemini": ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/", "gemini-2.0-flash"),
+    "gemini": ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/", "gemini-flash-latest"),
     "anthropic": ("ANTHROPIC_API_KEY", "https://api.anthropic.com/v1/", "claude-haiku-5-5"),
     "ollama": (None, "http://localhost:11434/v1", "llama3.1:8b"),
 }
@@ -16,6 +16,13 @@ DEFAULTS = {
 
 def provider() -> str:
     return os.getenv("LLM_PROVIDER", "offline").lower()
+
+
+def model_name() -> str:
+    p = provider()
+    if p == "offline":
+        return "-"
+    return os.getenv("LLM_MODEL") or DEFAULTS.get(p, (None, None, "?"))[2]
 
 
 def chat(system: str, user: str) -> str:

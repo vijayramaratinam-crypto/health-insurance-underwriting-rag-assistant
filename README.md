@@ -14,7 +14,7 @@ A Retrieval-Augmented Generation (RAG) assistant that helps a **new health-insur
 |---|---|
 | Can GenAI do this task? | **Mostly (80%+).** It reads, cross-checks and drafts. A human makes the final decision and stays accountable. |
 | Scratch, fine-tune, or RAG? | **Prompting + RAG + simple rule checks.** Knowledge stays in an updatable KB, answers are cited, and it works with any pre-trained LLM. |
-| Do I need an API key? | **No.** The app builds a grounded prompt that you paste into ChatGPT. Optionally, you can run Azure OpenAI, OpenAI or a free local model (Ollama) through `.env`. |
+| Do I need an API key? | **No.** Without a key, you paste the grounded prompt into ChatGPT. With a free Gemini key or Azure OpenAI in `.env`, the app calls the LLM directly. |
 
 ## How it works
 
@@ -53,7 +53,12 @@ The first run builds the vector index, which takes about a minute. Then:
 
 Tip: you can open `http://localhost:8501/?claim=CLM-T0024&run=1` to jump straight to a reviewed claim.
 
-To call an LLM automatically, set `LLM_PROVIDER` in `.env` to `ollama` (free, local), `openai` or `azure`. See `.env.example`.
+To call an LLM automatically, open `.env` and set one provider (see `.env.example`):
+- **Gemini (free):** get a key at [Google AI Studio](https://aistudio.google.com/apikey), then set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...`
+- **Azure OpenAI:** set `LLM_PROVIDER=azure`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY` and `LLM_MODEL=<deployment name>`
+- Also supported: `openai`, and `ollama` (free, local).
+
+`.env` is git-ignored, so your key never reaches GitHub. If a call fails, the app shows the error and falls back to the rules-only draft.
 
 ## Evaluation
 

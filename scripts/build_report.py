@@ -196,7 +196,7 @@ P("The prototype runs locally with `streamlit run app.py`. The underwriter picks
   "schema, and the underwriter only confirms or corrects them. The underwriter then picks a question; the app "
   "shows the pre-checks, the retrieved precedents and clauses, the answer, and the exact grounded prompt with a copy button. "
   "No API key is required: I pasted the prompt into ChatGPT, which returned the structured review (screenshots in the "
-  "appendix). Setting LLM_PROVIDER in .env runs the same flow automatically on Azure OpenAI, OpenAI or a local Ollama model.")
+  "appendix). Setting LLM_PROVIDER in .env runs the same flow automatically on Azure OpenAI (the intended production choice: data residency, no retention), Google Gemini (free tier, used for testing), OpenAI or a local Ollama model.")
 T(["Metric (40 held-out claims, rules + retrieval layer)", "Result"], [
     ["Retrieval hit@5 (>=1 precedent with the same decision pattern)", ev["retrieval_hit@k"]],
     ["Retrieval precision@5", ev["retrieval_precision@k"]],
