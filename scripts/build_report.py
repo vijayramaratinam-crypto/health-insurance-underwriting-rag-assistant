@@ -189,7 +189,7 @@ P("Adding flagged checks to the query nearly doubles retrieval precision (0.29 -
 
 # ---------------------------------------------------------------- 6
 H("6. Trying it out and results")
-P("The prototype runs locally with `streamlit run app.py`. The underwriter picks a sample claim or enters a new one in a "
+P("The prototype is deployed on Streamlit Community Cloud (https://health-insurance-underwriting-rag-assistant-2s45qodkp5sakhksf6.streamlit.app), so evaluators can try it with no setup; it also runs locally with `streamlit run app.py`. The underwriter picks a sample claim or enters a new one in a "
   "plain form (dropdowns, dates, amounts and a document checklist, with friendly validation), so nobody has to write JSON; "
   "the form builds the claim record behind the scenes. In production these fields would be pre-filled automatically: "
   "uploaded PDFs and scans pass through OCR (e.g. Azure Document Intelligence) and an LLM extraction step into the same "
@@ -261,7 +261,7 @@ P("Prompt engineering plus RAG over expert precedents, backed by simple code che
   "of the reading, cross-checking and drafting for claim review, while keeping every statement traceable to a policy clause "
   "or past decision. The human underwriter stays in control of the decision. Next steps: real de-identified data, OCR "
   "intake, Azure OpenAI deployment, LLM-as-judge faithfulness scoring, and a feedback loop that adds every reviewed claim to the KB.")
-P("Repository: github.com/vijayramaratinam-crypto/health-insurance-underwriting-rag-assistant", None)
+P("Live demo (no setup): https://health-insurance-underwriting-rag-assistant-2s45qodkp5sakhksf6.streamlit.app\nRepository: github.com/vijayramaratinam-crypto/health-insurance-underwriting-rag-assistant", None)
 
 # ---------------------------------------------------------------- Appendix
 doc.add_page_break()

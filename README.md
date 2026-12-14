@@ -3,6 +3,7 @@
 A Retrieval-Augmented Generation (RAG) assistant that helps a **new health-insurance underwriter** review a submitted claim, **list information gaps**, and identify **which parts of the claim should be rejected or deducted**. It learns from how expert underwriters decided **1,000 past claims** and cites the policy clause and precedents behind every point.
 
 > Built for *Assignment – Generative AI: Pre-Trained Models* (job: Insurance Underwriter).
+> 🚀 **Live demo (no setup, no key):** https://health-insurance-underwriting-rag-assistant-2s45qodkp5sakhksf6.streamlit.app/. Pick a sample claim and click **Review claim**. The first visit may take about a minute while the app wakes up.
 > 🧭 **New here?** Read [How it works, file by file](docs/HOW_IT_WORKS.md), or jump to the [Repository map](#repository-map).
 > 📄 **Report:** [Solution Design Document (PDF)](docs/Solution_Design_Document.pdf) · [Word](docs/Solution_Design_Document.docx)
 
