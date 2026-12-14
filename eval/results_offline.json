@@ -1,0 +1,434 @@
+{
+  "summary": {
+    "provider": "offline",
+    "n_test_claims": 40,
+    "k": 5,
+    "retrieval_hit@k": 0.8,
+    "retrieval_precision@k": 0.545,
+    "flag_recall": 1.0,
+    "clean_false_flag_rate": 0.0,
+    "action_accuracy": 1.0,
+    "reason_code_accuracy": 1.0,
+    "missing_doc_recall": 0.889,
+    "avg_latency_s": 0.5
+  },
+  "rows": [
+    {
+      "claim_id": "CLM-T0001",
+      "pattern": "missing_docs",
+      "expert": "query_raised",
+      "assistant": "raise_query",
+      "correct": true,
+      "flags": [
+        "Mandatory documents"
+      ],
+      "precedents_same_pattern": 1
+    },
+    {
+      "claim_id": "CLM-T0002",
+      "pattern": "maternity_waiting",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Maternity waiting (24 months)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0003",
+      "pattern": "room_rent_cap",
+      "expert": "partially_approved",
+      "assistant": "partially_approve",
+      "correct": true,
+      "flags": [
+        "Room rent cap (1% SI/day)"
+      ],
+      "precedents_same_pattern": 4
+    },
+    {
+      "claim_id": "CLM-T0004",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 2
+    },
+    {
+      "claim_id": "CLM-T0005",
+      "pattern": "ped_waiting",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Pre-existing disease waiting (36 months)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0006",
+      "pattern": "non_payable_items",
+      "expert": "partially_approved",
+      "assistant": "partially_approve",
+      "correct": true,
+      "flags": [
+        "Non-payable items"
+      ],
+      "precedents_same_pattern": 3
+    },
+    {
+      "claim_id": "CLM-T0007",
+      "pattern": "excluded_provider",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Provider eligible"
+      ],
+      "precedents_same_pattern": 1
+    },
+    {
+      "claim_id": "CLM-T0008",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0009",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 0
+    },
+    {
+      "claim_id": "CLM-T0010",
+      "pattern": "no_preauth",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Planned admission pre-authorised"
+      ],
+      "precedents_same_pattern": 1
+    },
+    {
+      "claim_id": "CLM-T0011",
+      "pattern": "ped_waiting",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Pre-existing disease waiting (36 months)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0012",
+      "pattern": "cosmetic",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Cosmetic exclusion"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0013",
+      "pattern": "specified_waiting",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Specified disease waiting (24 months)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0014",
+      "pattern": "initial_30day",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Initial 30-day waiting"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0015",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 0
+    },
+    {
+      "claim_id": "CLM-T0016",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 2
+    },
+    {
+      "claim_id": "CLM-T0017",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 2
+    },
+    {
+      "claim_id": "CLM-T0018",
+      "pattern": "room_rent_cap",
+      "expert": "partially_approved",
+      "assistant": "partially_approve",
+      "correct": true,
+      "flags": [
+        "Room rent cap (1% SI/day)"
+      ],
+      "precedents_same_pattern": 3
+    },
+    {
+      "claim_id": "CLM-T0019",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 2
+    },
+    {
+      "claim_id": "CLM-T0020",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 0
+    },
+    {
+      "claim_id": "CLM-T0021",
+      "pattern": "non_payable_items",
+      "expert": "partially_approved",
+      "assistant": "partially_approve",
+      "correct": true,
+      "flags": [
+        "Non-payable items"
+      ],
+      "precedents_same_pattern": 3
+    },
+    {
+      "claim_id": "CLM-T0022",
+      "pattern": "ped_waiting",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Pre-existing disease waiting (36 months)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0023",
+      "pattern": "specified_waiting",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Specified disease waiting (24 months)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0024",
+      "pattern": "non_disclosure",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Disclosure consistency"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0025",
+      "pattern": "ped_waiting",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Pre-existing disease waiting (36 months)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0026",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 0
+    },
+    {
+      "claim_id": "CLM-T0027",
+      "pattern": "non_disclosure",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Disclosure consistency"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0028",
+      "pattern": "ped_waiting",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Pre-existing disease waiting (36 months)",
+        "Specified disease waiting (24 months)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0029",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 1
+    },
+    {
+      "claim_id": "CLM-T0030",
+      "pattern": "non_payable_items",
+      "expert": "partially_approved",
+      "assistant": "partially_approve",
+      "correct": true,
+      "flags": [
+        "Non-payable items"
+      ],
+      "precedents_same_pattern": 2
+    },
+    {
+      "claim_id": "CLM-T0031",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 0
+    },
+    {
+      "claim_id": "CLM-T0032",
+      "pattern": "investigation_only",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Active line of treatment"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0033",
+      "pattern": "clean_approve",
+      "expert": "approved",
+      "assistant": "approve",
+      "correct": true,
+      "flags": [],
+      "precedents_same_pattern": 0
+    },
+    {
+      "claim_id": "CLM-T0034",
+      "pattern": "missing_docs",
+      "expert": "query_raised",
+      "assistant": "raise_query",
+      "correct": true,
+      "flags": [
+        "Mandatory documents"
+      ],
+      "precedents_same_pattern": 1
+    },
+    {
+      "claim_id": "CLM-T0035",
+      "pattern": "missing_docs",
+      "expert": "query_raised",
+      "assistant": "raise_query",
+      "correct": true,
+      "flags": [
+        "Mandatory documents"
+      ],
+      "precedents_same_pattern": 3
+    },
+    {
+      "claim_id": "CLM-T0036",
+      "pattern": "si_exhausted",
+      "expert": "partially_approved",
+      "assistant": "partially_approve",
+      "correct": true,
+      "flags": [
+        "Sum insured balance"
+      ],
+      "precedents_same_pattern": 2
+    },
+    {
+      "claim_id": "CLM-T0037",
+      "pattern": "late_filing",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Filing within 30 days"
+      ],
+      "precedents_same_pattern": 1
+    },
+    {
+      "claim_id": "CLM-T0038",
+      "pattern": "non_payable_items",
+      "expert": "partially_approved",
+      "assistant": "partially_approve",
+      "correct": true,
+      "flags": [
+        "Non-payable items"
+      ],
+      "precedents_same_pattern": 0
+    },
+    {
+      "claim_id": "CLM-T0039",
+      "pattern": "room_rent_cap",
+      "expert": "partially_approved",
+      "assistant": "partially_approve",
+      "correct": true,
+      "flags": [
+        "Room rent cap (1% SI/day)"
+      ],
+      "precedents_same_pattern": 5
+    },
+    {
+      "claim_id": "CLM-T0040",
+      "pattern": "late_filing",
+      "expert": "rejected",
+      "assistant": "reject",
+      "correct": true,
+      "flags": [
+        "Filing within 30 days"
+      ],
+      "precedents_same_pattern": 0
+    }
+  ]
+}
