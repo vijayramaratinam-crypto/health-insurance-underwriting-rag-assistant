@@ -18,7 +18,12 @@ TIMEOUT = float(os.getenv("LLM_TIMEOUT_S", "60"))  # never hang the UI
 
 
 def provider() -> str:
-    return os.getenv("LLM_PROVIDER", "offline").lower()
+    """Configured provider; falls back to 'offline' when its API key is left blank."""
+    p = os.getenv("LLM_PROVIDER", "offline").lower()
+    key_var = "AZURE_OPENAI_API_KEY" if p == "azure" else DEFAULTS.get(p, (None,))[0]
+    if key_var and not os.getenv(key_var, "").strip():
+        return "offline"
+    return p
 
 
 def model_name() -> str:

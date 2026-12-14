@@ -3,7 +3,7 @@
 This page walks through the project in the order the data flows. Read it alongside the code.
 
 ## The idea in one paragraph
-A new underwriter gets a claim and asks: *"What here should be rejected, and what is missing?"* An expert would remember similar past cases and check the policy. The assistant does the same thing in three steps. First, **code checks** the hard facts, such as dates, documents and limits. Second, **search** finds the most similar past claims and the relevant policy clauses. Third, an **LLM** (ChatGPT) reads all of this and writes a cited review. The human still decides.
+A new underwriter gets a claim and asks: *"What here should be rejected, and what is missing?"* An expert would remember similar past cases and check the policy. The assistant does the same thing in three steps. First, **code checks** the hard facts, such as dates, documents and limits. Second, **search** finds the most similar past claims and the relevant policy clauses. Third, an **LLM** (Google Gemini) reads all of this and writes a cited review. The human still decides.
 
 ## 1. The knowledge base: `data/kb/`
 | File | What it is |
@@ -28,14 +28,14 @@ All of this is synthetic. It is created by `scripts/generate_kb.py`, which picks
 
    The two ranked lists are merged with **Reciprocal Rank Fusion** (RRF). Past claims with the same diagnosis get a small bonus. If all top 5 results have the same outcome (for example, all rejected), the 5th is replaced by the best **contrast case** with a different outcome.
 4. **Prompt** (`prompts.py`). The prompt combines the rules for the LLM, the new claim, the verified pre-checks, the policy clauses and the 5 precedents. It also gives the exact JSON format to answer in.
-5. **LLM** (`llm.py`). In `offline` mode (the default, no key) the app shows a rules-only draft plus the prompt for you to paste into ChatGPT. With a key in `.env`, the same prompt is sent automatically to OpenAI, Azure OpenAI or a local Ollama model.
+5. **LLM** (`llm.py`). The app uses **Google Gemini** (`gemini-flash-latest`, free tier). It sends the prompt automatically using `GEMINI_API_KEY` from `.env`, waits up to 60 seconds, and shows a clear error if the call fails. With no key (`LLM_PROVIDER=offline`), the app shows a rules-only draft plus the prompt for you to paste into ChatGPT. For production, set `LLM_PROVIDER=azure` to use Azure OpenAI. OpenAI and local Ollama also work.
 
 ## 4. The app: `app.py`
 Streamlit turns the pipeline into a web page with four parts:
 1. the pre-checks;
 2. the retrieved evidence (precedents and clauses);
-3. the answer (a rules-only draft in offline mode);
-4. the prompt for ChatGPT, plus a box where you paste ChatGPT's reply back in.
+3. Gemini's answer, with a citation check (a rules-only draft if there is no key);
+4. the prompt for ChatGPT, plus a box for pasting ChatGPT's reply back in. This part is folded away when Gemini is set up.
 
 The **"Compare with the expert's actual decision"** section shows the answer key for test claims.
 

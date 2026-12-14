@@ -14,7 +14,7 @@ A Retrieval-Augmented Generation (RAG) assistant that helps a **new health-insur
 |---|---|
 | Can GenAI do this task? | **Mostly (80%+).** It reads, cross-checks and drafts. A human makes the final decision and stays accountable. |
 | Scratch, fine-tune, or RAG? | **Prompting + RAG + simple rule checks.** Knowledge stays in an updatable KB, answers are cited, and it works with any pre-trained LLM. |
-| Do I need an API key? | **No.** Without a key, you paste the grounded prompt into ChatGPT. With a free Gemini key or Azure OpenAI in `.env`, the app calls the LLM directly. |
+| Which LLM? | **Google Gemini** (`gemini-flash-latest`, free tier), called directly by the app. With no key, the app gives you the grounded prompt to paste into ChatGPT. For production, use **Azure OpenAI**, which is a one-line `.env` change. |
 
 ## How it works
 
@@ -22,7 +22,7 @@ A Retrieval-Augmented Generation (RAG) assistant that helps a **new health-insur
 2. **Query construction:** builds the search query from the claim facts plus any *flagged* checks, so retrieval finds claims with the same *problem*.
 3. **Hybrid retrieval:** dense search (MiniLM embeddings in ChromaDB) and BM25 keyword search, fused with Reciprocal Rank Fusion, with a boost for the same diagnosis. It returns the top 5 past claims, including one *contrast case* with a different outcome whenever the top 5 would otherwise all share one outcome, and the relevant policy clauses.
 4. **Grounded prompt:** includes a role, strict grounding rules, the verified facts, the clauses, the precedents and a JSON output schema.
-5. **LLM answer:** lists information gaps, rejectable parts with IRDAI reason codes, the recommended action, a confidence level and a human-review flag. Every point cites clauses and claim IDs.
+5. **LLM answer** (Gemini): lists information gaps, rejectable parts with IRDAI reason codes, the recommended action, a confidence level and a human-review flag. Every point cites clauses and claim IDs.
 
 ## Knowledge base (synthetic, India / IRDAI context)
 
@@ -43,13 +43,19 @@ git clone https://github.com/vijayramaratinam-crypto/health-insurance-underwriti
 cd health-insurance-underwriting-rag-assistant
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                                     # default LLM_PROVIDER=offline (no key)
+cp .env.example .env                                     # then put your Gemini key in .env (see below)
 streamlit run app.py
+```
+**Gemini key (free, about 2 minutes):** create one at [Google AI Studio](https://aistudio.google.com/apikey), then set these in `.env`:
+```
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=<your key>
+LLM_MODEL=gemini-flash-latest
 ```
 The first run builds the vector index, which takes about a minute. Then:
 1. Pick a sample test claim, or choose **Enter a new claim** and fill in the simple form (no JSON needed). Pick a question, then click **Review claim**.
 2. See the pre-checks, the retrieved precedents and clauses, and a draft answer.
-3. Copy the prompt from section 4 into [ChatGPT](https://chatgpt.com) to get the full reasoned answer. You can paste ChatGPT's reply back into the app to view it.
+3. Read Gemini's answer in section 3, with its citation check. With no key, section 4 gives you the prompt to paste into [ChatGPT](https://chatgpt.com) instead, and you can paste the reply back into the app.
 
 Tip: you can open `http://localhost:8501/?claim=CLM-T0024&run=1` to jump straight to a reviewed claim.
 
@@ -65,6 +71,8 @@ To call an LLM automatically, open `.env` and set one provider (see `.env.exampl
 ```bash
 python eval/run_eval.py            # metrics on 40 held-out claims  -> eval/results_<provider>.json
 python eval/retrieval_ablation.py  # dense vs BM25 vs hybrid       -> eval/retrieval_ablation.md
+python eval/run_eval.py --claims CLM-T0001,CLM-T0003,CLM-T0012,CLM-T0015,CLM-T0024 --sleep 5
+                                   # 5 claims through Gemini       -> eval/results_gemini_subset.json
 ```
 | Metric (rules + retrieval, offline) | Result |
 |---|---|
