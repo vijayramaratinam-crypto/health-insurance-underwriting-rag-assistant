@@ -133,31 +133,35 @@ with tab_review:
                 st.success(f"Citation check: all {cc0['citations']} cited clauses / past claims exist in the context given.")
         st.caption(f"Retrieval + checks latency {res['latency_s']} s  ·  prompt size ~{res['prompt_chars'] // 4:,} tokens")
 
-        st.subheader("4. Try it in ChatGPT (no API key)")
-        st.markdown("Copy the prompt (copy icon, top-right of the box), paste it into "
-                    "[ChatGPT](https://chatgpt.com), then paste the JSON reply below.")
-        st.code(res["system_prompt"] + "\n\n" + res["user_prompt"], language="markdown")
-        reply = st.text_area("Paste ChatGPT's JSON reply here", height=120)
-        if reply.strip():
-            st.markdown("#### ChatGPT's review")
-            gpt = parse_json(reply)
-            show_answer(gpt)
-            cc = citation_check(gpt, res)
-            if cc["valid_rate"] is None:
-                st.warning("Citation check: the answer cites no clauses or past claims.")
-            elif cc["invalid_claim_ids"] or cc["invalid_clauses"]:
-                st.error(f"Citation check: {cc['citations']} citations, NOT in context: "
-                         f"{cc['invalid_claim_ids'] + cc['invalid_clauses']}")
-            else:
-                st.success(f"Citation check: all {cc['citations']} cited clauses / past claims exist in the context given.")
+        offline = res["provider"] == "offline"
+        if offline:
+            st.subheader("4. Try it in ChatGPT (no API key)")
+        box = st.container() if offline else st.expander("Optional: compare with ChatGPT (copy-paste)")
+        with box:
+            st.markdown("Copy the prompt (copy icon, top-right of the box), paste it into "
+                        "[ChatGPT](https://chatgpt.com), then paste the JSON reply below.")
+            st.code(res["system_prompt"] + "\n\n" + res["user_prompt"], language="markdown")
+            reply = st.text_area("Paste ChatGPT's JSON reply here", height=120)
+            if reply.strip():
+                st.markdown("#### ChatGPT's review")
+                gpt = parse_json(reply)
+                show_answer(gpt)
+                cc = citation_check(gpt, res)
+                if cc["valid_rate"] is None:
+                    st.warning("Citation check: the answer cites no clauses or past claims.")
+                elif cc["invalid_claim_ids"] or cc["invalid_clauses"]:
+                    st.error(f"Citation check: {cc['citations']} citations, NOT in context: "
+                             f"{cc['invalid_claim_ids'] + cc['invalid_clauses']}")
+                else:
+                    st.success(f"Citation check: all {cc['citations']} cited clauses / past claims exist in the context given.")
+            if reply.strip() and st.button("Save this ChatGPT review to eval/chatgpt_runs/"):
+                out = ROOT / "eval" / "chatgpt_runs" / f"{res['claim_id']}.json"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(json.dumps({"claim_id": res["claim_id"], "question": q, "answer": gpt,
+                                           "citation_check": cc, "context": {k: res[k] for k in ("precedents", "policy", "prechecks")}},
+                                          indent=2), encoding="utf-8")
+                st.success(f"Saved {out.name}. Run `python eval/score_chatgpt_runs.py` after a few claims.")
         truth = next((c["decision"] for c in test_claims() if c["claim_id"] == claim.get("claim_id")), None)
-        if reply.strip() and st.button("Save this ChatGPT review to eval/chatgpt_runs/"):
-            out = ROOT / "eval" / "chatgpt_runs" / f"{res['claim_id']}.json"
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps({"claim_id": res["claim_id"], "question": q, "answer": gpt,
-                                       "citation_check": cc, "context": {k: res[k] for k in ("precedents", "policy", "prechecks")}},
-                                      indent=2), encoding="utf-8")
-            st.success(f"Saved {out.name}. Run `python eval/score_chatgpt_runs.py` after a few claims.")
         if truth:
             with st.expander("Compare with the expert underwriter's actual decision (answer key)"):
                 st.json(truth)
