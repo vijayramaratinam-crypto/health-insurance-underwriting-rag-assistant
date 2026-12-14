@@ -117,9 +117,9 @@ with tab_review:
         if mode not in ("offline", "azure", "gemini", "openai", "ollama", "anthropic"):
             st.error(f"LLM_PROVIDER='{mode}' in .env is not recognised. Use gemini, azure, openai, ollama or offline.")
             st.stop()
-        if not (ROOT / ".env").exists():
+        if mode == "offline" and not (ROOT / ".env").exists() and not os.getenv("LLM_PROVIDER"):
             st.warning("No .env file found next to app.py (Windows Notepad may have saved it as .env.txt). "
-                       "Running without an LLM.")
+                       "Running without an LLM. (On Streamlit Cloud, set the key in the app's Secrets instead.)")
         st.info(f"LLM: **{mode}**" + (f" · model **{llm.model_name()}** (called automatically, limit {llm.DAILY_CAP} calls/day)"
                                        if mode != "offline" else " · no API key set: sample claims with a saved review "
                                        "still show it; otherwise copy the prompt into ChatGPT below."))
