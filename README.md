@@ -68,6 +68,8 @@ python eval/retrieval_ablation.py  # dense vs BM25 vs hybrid       -> eval/retri
 | Reason code = expert code | 1.00 |
 | Missing-document recall | 0.89 |
 
+**End-to-end with ChatGPT** (5 held-out claims, `python eval/score_chatgpt_runs.py`): action agreement **4/5**, reason-code agreement **3/3**, and **30/30 citations** found in the supplied context (no hallucinated clauses or claim IDs). The one disagreement was CLM-T0024 (non-disclosure): ChatGPT asked for evidence before rejecting. See `eval/chatgpt_results.md`.
+
 Adding the flagged checks to the query raised retrieval precision@5 from **0.29 to 0.55**. The rule layer is near-perfect *by construction*, because the synthetic data follows the same rules. These numbers are a regression baseline, not a claim about real-world accuracy. See the report for the limitations.
 
 ## Repository layout

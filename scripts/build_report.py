@@ -215,6 +215,11 @@ if gpt.exists():
     T([h.strip() for h in lines[0].strip("|").split("|")],
       [[v.strip() for v in l.strip("|").split("|")] for l in lines[2:] if l.startswith("| CLM")], size=8)
     P(lines[-1].replace("**", ""))
+    if any("CLM-T0024 | non_disclosure | reject | raise_query" in l for l in lines):
+        P("The one disagreement (CLM-T0024, undeclared diabetes): ChatGPT found the non-disclosure, cited IIB16 and clause "
+          "9.1, and flagged human review, but asked for the proposal form and past treatment records before rejecting, "
+          "where the expert rejected directly. This is the more cautious step our prompt asks for (rule 4) and arguably "
+          "fairer, since a repudiation for non-disclosure must be evidenced; it shows why the human keeps the final say.")
 P("Honest reading: the rule layer scores near-perfectly because the synthetic KB was generated from the same policy rules. "
   "On real claims the rules would only cover the structured part; the value of the LLM is in reading free text, explaining "
   "decisions with precedent, and drafting queries. These numbers are a regression baseline, not a claim of real-world accuracy.")
@@ -245,9 +250,13 @@ P("Repository: github.com/vijayramaratinam-crypto/health-underwriting-rag-assist
 # ---------------------------------------------------------------- Appendix
 doc.add_page_break()
 H("Appendix - Screenshots of the working solution")
-for img, cap in [("review_non_disclosure.png", "A1. Non-disclosure case: pre-checks flag an undeclared chronic condition; precedents and clause 9.1 retrieved."),
-                 ("review_room_rent.png", "A2. Room-rent cap case: proportionate deduction identified (partially approve)."),
-                 ("chatgpt_answer.png", "A3. Grounded prompt pasted into ChatGPT and its structured answer.")]:
+shots = [("review_non_disclosure.png", "Non-disclosure case: pre-checks flag an undeclared chronic condition; precedents and clause 9.1 retrieved."),
+         ("chatgpt_answer.png", "Grounded prompt pasted into ChatGPT and its structured answer."),
+         ("chatgpt_in_app.png", "ChatGPT's reply rendered in the app with the citation check and the expert's decision for comparison."),
+         ("review_room_rent.png", "Room-rent cap case: proportionate deduction identified (partially approve).")]
+shots = [(i, c) for i, c in shots if (ROOT / "docs/screenshots" / i).exists()][:3]  # 3-page appendix limit
+for n, (img, cap) in enumerate(shots, 1):
+    cap = f"A{n}. {cap}"
     f = ROOT / "docs/screenshots" / img
     if f.exists():
         doc.add_picture(str(f), height=Cm(22.5))
