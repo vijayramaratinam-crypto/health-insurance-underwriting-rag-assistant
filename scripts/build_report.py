@@ -135,7 +135,7 @@ code.add_run('{"claim_id": "CLM-0042", "policy": {"plan": "Classic", "sum_insure
              ' "decision": {"status": "rejected | approved | partially_approved | query_raised", "amount_approved": 0,\n'
              '   "reason_codes": [{"code": "Excl02", "description": "Specified disease/procedure waiting period"}],\n'
              '   "information_gaps": [...], "underwriter_rationale": "TKR is on the specified-disease list ... (Policy 4.2)"}}').font.size = Pt(7.5)
-P(bold_lead="Query format. ", text="Input = (a) the new claim in the same JSON format without the decision block and (b) a free-text question. Output = a JSON object: summary, information_gaps[gap, why, clause, "
+P(bold_lead="Query format. ", text="Input = (a) the new claim in the same JSON format without the decision block (built by the app's entry form; in production by OCR extraction) and (b) a free-text question. Output = a JSON object: summary, information_gaps[gap, why, clause, "
   "precedent_claims], rejectable_parts[part, amount, reason, reason_code, clause, precedent_claims], recommended_action, "
   "confidence, human_review_needed, answer_to_question. Sample queries supported:")
 B(["\"What parts of claims like this one should be rejected?\" (assignment sample query)",
@@ -266,7 +266,7 @@ P("Repository: github.com/vijayramaratinam-crypto/health-insurance-underwriting-
 # ---------------------------------------------------------------- Appendix
 doc.add_page_break()
 H("Appendix - Screenshots of the working solution")
-shots = [("review_non_disclosure.png", "Non-disclosure case: pre-checks flag an undeclared chronic condition; precedents and clause 9.1 retrieved."),
+shots = [("review_non_disclosure.png", "App (no-key view) on a non-disclosure case: pre-checks flag an undeclared chronic condition; precedents and clause 9.1 retrieved."),
          ("chatgpt_answer.png", "Grounded prompt pasted into ChatGPT and its structured answer."),
          ("chatgpt_in_app.png", "ChatGPT's reply rendered in the app with the citation check and the expert's decision for comparison."),
          ("review_room_rent.png", "Room-rent cap case: proportionate deduction identified (partially approve).")]

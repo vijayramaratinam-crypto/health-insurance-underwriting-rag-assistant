@@ -3,7 +3,7 @@
 A Retrieval-Augmented Generation (RAG) assistant that helps a **new health-insurance underwriter** review a submitted claim, **list information gaps**, and identify **which parts of the claim should be rejected or deducted**. It learns from how expert underwriters decided **1,000 past claims** and cites the policy clause and precedents behind every point.
 
 > Built for *Assignment – Generative AI: Pre-Trained Models* (job: Insurance Underwriter).
-> 🧭 **New here?** Read [How it works, file by file](docs/HOW_IT_WORKS.md).
+> 🧭 **New here?** Read [How it works, file by file](docs/HOW_IT_WORKS.md), or jump to the [Repository map](#repository-map).
 > 📄 **Report:** [Solution Design Document (PDF)](docs/Solution_Design_Document.pdf) · [Word](docs/Solution_Design_Document.docx)
 
 ![Architecture](docs/architecture.png)
@@ -85,28 +85,47 @@ python eval/run_eval.py --claims CLM-T0001,CLM-T0003,CLM-T0012,CLM-T0015,CLM-T00
 
 Adding the flagged checks to the query raised retrieval precision@5 from **0.29 to 0.55**. The rule layer is near-perfect *by construction*, because the synthetic data follows the same rules. These numbers are a regression baseline, not a claim about real-world accuracy. See the report for the limitations.
 
-## Repository layout
+## Repository map
 
-```
-app.py                     Streamlit UI
-src/uw_rag/
-  kb.py                    load KB, chunk, build ChromaDB index
-  rules.py                 deterministic pre-checks (+ IRDAI reason codes)
-  retriever.py             hybrid dense + BM25 retrieval with RRF
-  prompts.py               system prompt, user template, JSON schema
-  llm.py                   one OpenAI-compatible client (OpenAI/Azure/Ollama)
-  pipeline.py              end-to-end review()
-scripts/generate_kb.py     synthetic KB + test-set generator
-scripts/build_report.py    builds the Solution Design Document from eval results
-eval/                      metrics + retrieval ablation
-docs/                      report (PDF/DOCX), architecture, screenshots
-```
+⭐ = what evaluators should look at first.
+
+| Path | What it is | Who it's for |
+|---|---|---|
+| ⭐ `docs/Solution_Design_Document.pdf` | **The graded submission**: 6-page design note plus a screenshot appendix, with one section per grading criterion | Evaluators |
+| `docs/Solution_Design_Document.docx` | Word version of the same report | Editing |
+| ⭐ `README.md` | This page: overview, quick start, results, map | Everyone |
+| `docs/HOW_IT_WORKS.md` | A plain-English tour of the code, in the order the data flows | Learners, reviewers |
+| `docs/architecture.png` | Architecture diagram, also used in the report | Report, README |
+| `docs/screenshots/` | App and ChatGPT screenshots used in the report appendix | Report |
+| `app.py` | The Streamlit web app: pick, enter or paste a claim, then review it | Run it |
+| `ui_form.py` | The "Enter a new claim" form, which builds the claim record with no JSON typing and checks the inputs | App |
+| `src/uw_rag/rules.py` | Rule pre-checks for documents, waiting periods, dates, caps and balances, each with an IRDAI reason code | Core logic |
+| `src/uw_rag/kb.py` | Loads the KB, turns claims and clauses into chunks, and builds the ChromaDB vector index | Core logic |
+| `src/uw_rag/retriever.py` | Hybrid search: embeddings plus BM25 keywords, merged with RRF | Core logic |
+| `src/uw_rag/prompts.py` | The system prompt, the prompt template and the JSON answer schema | Core logic |
+| `src/uw_rag/llm.py` | LLM client: Gemini (used), Azure OpenAI (production), OpenAI or Ollama. Has a timeout and retries | Core logic |
+| `src/uw_rag/pipeline.py` | `review()`: pre-checks, query, retrieval, prompt, then the answer, with a contrast case and a safe fallback | Core logic |
+| `src/uw_rag/checks.py` | Citation checker: flags any clause or claim ID the LLM cited that wasn't in its context | Hallucination test |
+| `data/kb/policy_wording.md` | **The policy document**: 20 IRDAI-style clauses that every decision cites | Knowledge base |
+| `data/kb/claims.jsonl` | **1,000 past claims** with expert decisions (synthetic, India) | Knowledge base |
+| `data/test/claims_test.jsonl` | 40 held-out test claims, with their decisions as the answer key | Evaluation |
+| `scripts/generate_kb.py` | Rebuilds the KB and test set from the rules (seeded, so the output is identical every time) | Reproducibility |
+| `scripts/build_report.py` | Rebuilds the report, pulling the numbers from `eval/` | Reproducibility |
+| `eval/run_eval.py` | Scores the pipeline on the test claims (offline, or through the LLM) | Evaluation |
+| `eval/retrieval_ablation.py` / `.md` | Compares dense vs BM25 vs hybrid retrieval, with results | Evaluation |
+| `eval/results_offline.json` | Metrics for the rules + retrieval layer on all 40 claims | Evaluation |
+| `eval/chatgpt_runs/` | The 5 real ChatGPT reviews saved from the app | Evidence |
+| `eval/score_chatgpt_runs.py` / `eval/chatgpt_results.md` | Scores those runs: 4/5 agreement, 30/30 valid citations | Evidence |
+| `requirements.txt` | Python packages to install | Setup |
+| `.env.example` | LLM settings template. Copy it to `.env` and add your Gemini key | Setup |
+| `.gitignore` | Keeps `.env` (your key) and the local index out of Git | Setup |
 
 ## Limitations (summary)
-- The data is synthetic, the input is structured JSON (no OCR yet) and the KB covers only 14 conditions.
+- The data is synthetic, claims are entered through a form (no OCR yet) and the KB covers only 14 conditions.
+- Free LLM tiers rate-limit (429/503). Production needs paid capacity, such as an Azure OpenAI quota.
 - The LLM can still hallucinate. This is mitigated by grounding, verified facts, citations, a JSON schema and temperature 0.
 - The assistant is advisory only. A human underwriter decides, which guards against automation bias.
-- **Never paste real patient data into consumer ChatGPT.** Use Azure OpenAI with data residency and no retention in production (DPDP Act 2023).
+- **Never paste real patient data into consumer ChatGPT or the free Gemini tier.** Use Azure OpenAI with data residency and no retention in production (DPDP Act 2023).
 
 ---
 *All data in this repository is synthetic. No real person, policy or claim is represented.*

@@ -31,10 +31,10 @@ All of this is synthetic. It is created by `scripts/generate_kb.py`, which picks
 5. **LLM** (`llm.py`). The app uses **Google Gemini** (`gemini-flash-latest`, free tier). It sends the prompt automatically using `GEMINI_API_KEY` from `.env`, waits up to 60 seconds, and shows a clear error if the call fails. With no key (`LLM_PROVIDER=offline`), the app shows a rules-only draft plus the prompt for you to paste into ChatGPT. For production, set `LLM_PROVIDER=azure` to use Azure OpenAI. OpenAI and local Ollama also work.
 
 ## 4. The app: `app.py`
-Streamlit turns the pipeline into a web page with four parts:
+Streamlit turns the pipeline into a web page. First you choose a claim: a **sample test claim**, **Enter a new claim** (a simple form in `ui_form.py` with dropdowns, dates, amounts and a document checklist, plus friendly error messages), or **Paste JSON** (advanced). The review then has four parts:
 1. the pre-checks;
 2. the retrieved evidence (precedents and clauses);
-3. Gemini's answer, with a citation check (a rules-only draft if there is no key);
+3. Gemini's answer, with a citation check from `checks.py` that confirms every cited clause or claim ID was really in the context (a rules-only draft if there is no key);
 4. the prompt for ChatGPT, plus a box for pasting ChatGPT's reply back in. This part is folded away when Gemini is set up.
 
 The **"Compare with the expert's actual decision"** section shows the answer key for test claims.
