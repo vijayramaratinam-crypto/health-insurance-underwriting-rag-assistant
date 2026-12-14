@@ -259,7 +259,9 @@ for n, (img, cap) in enumerate(shots, 1):
     cap = f"A{n}. {cap}"
     f = ROOT / "docs/screenshots" / img
     if f.exists():
-        doc.add_picture(str(f), height=Cm(22.5))
+        from PIL import Image
+        w, h = Image.open(f).size
+        doc.add_picture(str(f), **({"width": Cm(17)} if w > h else {"height": Cm(20.5)}))
         P(cap).runs[0].italic = True
 
 out = ROOT / "docs" / "Solution_Design_Document.docx"
