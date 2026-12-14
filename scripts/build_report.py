@@ -171,6 +171,7 @@ B([("Role prompting: ", "\"You are an assistant to a junior health insurance und
    ("Few-shot via retrieval (in-context learning): ", "the top-5 similar past claims with expert rationales act as dynamic worked examples."),
    ("Structured output: ", "a JSON schema makes answers machine-checkable and easy to display; temperature 0 for consistency."),
    ("Citation demand + self-check: ", "every gap / rejection must cite a clause and precedent IDs; the model silently verifies citations before answering."),
+   ("Hallucination check: ", "a citation checker flags any clause or claim ID in the answer that was not in the supplied context; shown live in the app."),
    ("Safety policy in the prompt: ", "prefer 'raise query' over 'reject' when only information is missing; flag human review for any rejection or amount > Rs 1.5 lakh.")])
 P("", bold_lead="RAG enhancements:")
 B([("Query construction (query rewriting): ", "the search query is built from claim facts plus the FLAGGED pre-checks, so retrieval looks for claims with the same problem, not just the same disease."),
@@ -203,6 +204,17 @@ T(["Metric (40 held-out claims, rules + retrieval layer)", "Result"], [
     ["Missing documents listed as gaps (recall)", ev["missing_doc_recall"]],
     ["Average latency of retrieval + checks (CPU laptop)", f"{ev['avg_latency_s']} s"],
 ], widths=[12, 5])
+gpt = ROOT / "eval/chatgpt_results.md"
+if gpt.exists():
+    lines = gpt.read_text(encoding="utf-8").splitlines()
+    P("End-to-end test with ChatGPT. ", None).runs[0].bold = True
+    P("Held-out claims covering different decision patterns were reviewed in ChatGPT with the app's grounded prompt; "
+      "replies were saved from the app and scored by eval/score_chatgpt_runs.py against the expert answer key. The "
+      "citation checker (src/uw_rag/checks.py) verifies that every clause and past-claim ID ChatGPT cited was actually "
+      "in the context it was given (a direct hallucination test).")
+    T([h.strip() for h in lines[0].strip("|").split("|")],
+      [[v.strip() for v in l.strip("|").split("|")] for l in lines[2:] if l.startswith("| CLM")], size=8)
+    P(lines[-1].replace("**", ""))
 P("Honest reading: the rule layer scores near-perfectly because the synthetic KB was generated from the same policy rules. "
   "On real claims the rules would only cover the structured part; the value of the LLM is in reading free text, explaining "
   "decisions with precedent, and drafting queries. These numbers are a regression baseline, not a claim of real-world accuracy.")

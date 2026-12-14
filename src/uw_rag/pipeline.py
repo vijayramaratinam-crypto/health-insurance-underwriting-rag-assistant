@@ -43,7 +43,7 @@ def review(claim: dict, question: str = DEFAULT_QUESTION, k: int = 5, use_llm: b
     else:
         raw = llm.chat(prompts.SYSTEM, user)
         answer = parse_json(raw)
-    return {"answer": answer, "prechecks": checks, "query": query,
+    return {"claim_id": claim.get("claim_id"), "answer": answer, "prechecks": checks, "query": query,
             "precedents": [{"id": p["id"], "score": p["score"], "text": p["text"], "contrast": p.get("contrast", False)}
                            for p in precedents],
             "policy": [p["id"] for p in policy], "system_prompt": prompts.SYSTEM, "user_prompt": user,

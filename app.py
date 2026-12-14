@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "src"))
 load_dotenv(ROOT / ".env")
 
 from uw_rag import llm  # noqa: E402
+from uw_rag.checks import citation_check  # noqa: E402
 from uw_rag.kb import INDEX_DIR, build_index, load_claims  # noqa: E402
 from uw_rag.pipeline import DEFAULT_QUESTION, parse_json, review  # noqa: E402
 
@@ -102,8 +103,24 @@ with tab_review:
         reply = st.text_area("Paste ChatGPT's JSON reply here", height=120)
         if reply.strip():
             st.markdown("#### ChatGPT's review")
-            show_answer(parse_json(reply))
+            gpt = parse_json(reply)
+            show_answer(gpt)
+            cc = citation_check(gpt, res)
+            if cc["valid_rate"] is None:
+                st.warning("Citation check: the answer cites no clauses or past claims.")
+            elif cc["invalid_claim_ids"] or cc["invalid_clauses"]:
+                st.error(f"Citation check: {cc['citations']} citations, NOT in context: "
+                         f"{cc['invalid_claim_ids'] + cc['invalid_clauses']}")
+            else:
+                st.success(f"Citation check: all {cc['citations']} cited clauses / past claims exist in the context given.")
         truth = next((c["decision"] for c in test_claims() if c["claim_id"] == claim.get("claim_id")), None)
+        if reply.strip() and st.button("Save this ChatGPT review to eval/chatgpt_runs/"):
+            out = ROOT / "eval" / "chatgpt_runs" / f"{res['claim_id']}.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps({"claim_id": res["claim_id"], "question": q, "answer": gpt,
+                                       "citation_check": cc, "context": {k: res[k] for k in ("precedents", "policy", "prechecks")}},
+                                      indent=2), encoding="utf-8")
+            st.success(f"Saved {out.name}. Run `python eval/score_chatgpt_runs.py` after a few claims.")
         if truth:
             with st.expander("Compare with the expert underwriter's actual decision (answer key)"):
                 st.json(truth)
