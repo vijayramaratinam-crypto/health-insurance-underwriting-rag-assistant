@@ -14,6 +14,9 @@ DEFAULTS = {
 }
 
 
+TIMEOUT = float(os.getenv("LLM_TIMEOUT_S", "60"))  # never hang the UI
+
+
 def provider() -> str:
     return os.getenv("LLM_PROVIDER", "offline").lower()
 
@@ -31,12 +34,14 @@ def chat(system: str, user: str) -> str:
         from openai import AzureOpenAI
         client = AzureOpenAI(api_key=os.environ["AZURE_OPENAI_API_KEY"],
                              azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
-                             api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-10-21"))
+                             api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-10-21"),
+                             timeout=TIMEOUT, max_retries=1)
         model = os.environ["LLM_MODEL"]  # your deployment name
     else:
         from openai import OpenAI
         key_var, base_url, default_model = DEFAULTS[p]
-        client = OpenAI(api_key=os.environ[key_var] if key_var else "ollama", base_url=base_url)
+        client = OpenAI(api_key=os.environ[key_var] if key_var else "ollama", base_url=base_url,
+                        timeout=TIMEOUT, max_retries=1)
         model = os.getenv("LLM_MODEL", default_model)
     resp = client.chat.completions.create(
         model=model, temperature=0,

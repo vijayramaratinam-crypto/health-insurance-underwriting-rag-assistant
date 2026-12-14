@@ -96,12 +96,21 @@ with tab_review:
         q = st.selectbox("Question", SAMPLE_QUESTIONS)
         q = st.text_input("Edit the question if you like", value=q)
         mode = llm.provider()
+        if mode not in ("offline", "azure", "gemini", "openai", "ollama", "anthropic"):
+            st.error(f"LLM_PROVIDER='{mode}' in .env is not recognised. Use gemini, azure, openai, ollama or offline.")
+            st.stop()
+        if not (ROOT / ".env").exists():
+            st.warning("No .env file found next to app.py (Windows Notepad may have saved it as .env.txt). "
+                       "Running without an LLM.")
         st.info(f"LLM: **{mode}**" + (f" · model/deployment **{llm.model_name()}** (called automatically)" if mode != "offline"
                                        else " · no API key set: copy the prompt into ChatGPT below."))
         go = st.button("Review claim", type="primary")
 
     if go or (qp.get("run") and "res" not in st.session_state):
-        st.session_state["res"] = review(claim, q)
+        msg = ("Checking rules and retrieving precedents..." if mode == "offline"
+               else f"Asking {mode} ({llm.model_name()}) - usually 5-30 seconds...")
+        with st.spinner(msg):
+            st.session_state["res"] = review(claim, q)
     res = st.session_state.get("res")
     if res:
         with right:
