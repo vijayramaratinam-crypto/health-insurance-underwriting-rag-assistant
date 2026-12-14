@@ -73,11 +73,11 @@ def T(header, rows, widths=None, size=9):
 # ---------------------------------------------------------------- Title
 t = doc.add_paragraph()
 t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = t.add_run("Health Underwriting RAG Assistant")
+r = t.add_run("Health Insurance Underwriting RAG Assistant")
 r.bold, r.font.size, r.font.color.rgb = True, Pt(20), NAVY
 t = doc.add_paragraph()
 t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-t.add_run("Solution Design Document  |  Assignment 1 - Generative AI: Pre-Trained Models\n"
+t.add_run("Solution Design Document  |  Assignment - Generative AI: Pre-Trained Models\n"
           "Job: Insurance Underwriter (Health)  |  Task: review submitted documents and list information gaps").italic = True
 
 # ---------------------------------------------------------------- 1
@@ -245,7 +245,7 @@ P("Prompt engineering plus RAG over expert precedents, backed by simple code che
   "of the reading, cross-checking and drafting for claim review, while keeping every statement traceable to a policy clause "
   "or past decision. The human underwriter stays in control of the decision. Next steps: real de-identified data, OCR "
   "intake, Azure OpenAI deployment, LLM-as-judge faithfulness scoring, and a feedback loop that adds every reviewed claim to the KB.")
-P("Repository: github.com/vijayramaratinam-crypto/health-underwriting-rag-assistant", None)
+P("Repository: github.com/vijayramaratinam-crypto/health-insurance-underwriting-rag-assistant", None)
 
 # ---------------------------------------------------------------- Appendix
 doc.add_page_break()

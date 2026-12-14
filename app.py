@@ -1,4 +1,4 @@
-"""Streamlit UI for the Health Underwriting RAG Assistant.   Run:  streamlit run app.py"""
+"""Streamlit UI for the Health Insurance Underwriting RAG Assistant.   Run:  streamlit run app.py"""
 import json
 import sys
 from collections import Counter
@@ -24,8 +24,8 @@ SAMPLE_QUESTIONS = [
     "Is any deduction applicable on the bill, and how should it be calculated?",
 ]
 
-st.set_page_config(page_title="Health Underwriting RAG Assistant", page_icon="🩺", layout="wide")
-st.title("🩺 Health Underwriting RAG Assistant")
+st.set_page_config(page_title="Health Insurance Underwriting RAG Assistant", page_icon="🩺", layout="wide")
+st.title("🩺 Health Insurance Underwriting RAG Assistant")
 st.caption("Helps a new underwriter review a health claim, list information gaps and spot rejectable parts, "
            "grounded in 1,000 past expert decisions and the policy wording. Synthetic data, India (IRDAI) context.")
 
