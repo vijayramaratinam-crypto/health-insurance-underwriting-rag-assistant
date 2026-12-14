@@ -1,0 +1,123 @@
+{
+  "claim_id": "CLM-T0015",
+  "question": "What parts of claims like this one should be rejected, and what information is missing?",
+  "answer": {
+    "summary": "Claim CLM-T0015 is a cashless claim for total knee replacement with a claimed amount of Rs 390,200. All verified pre-checks have passed, including the 24-month specified disease waiting period, 36-month pre-existing disease waiting period, mandatory documentation, room rent eligibility and sum insured availability. Although all five similar past claims were rejected, their decisive rejection criteria do not apply to this claim; human review is required because the claimed amount exceeds Rs 1.5 lakh.",
+    "information_gaps": [],
+    "rejectable_parts": [],
+    "recommended_action": "approve",
+    "confidence": "high",
+    "human_review_needed": true,
+    "answer_to_question": "No part of the claim is currently recommended for rejection or deduction, and no mandatory information is missing based on the verified pre-check results. The following findings support this recommendation: (1) Specified disease waiting period (Clause 4.2, Excl02): CLM-0812, CLM-0023, CLM-0974 and CLM-0043 were rejected because their policy ages were 438, 327, 128 and 324 days respectively, falling within the 24-month waiting period. The current claim has a verified policy age of 2745 days and passes this requirement. These are contrast cases rather than applicable rejection precedents. (2) Pre-existing disease waiting period (Clause 4.1, Excl01): CLM-0042 was rejected because the condition was diagnosed before policy inception and the policy was only 311 days old. The current claim passes the 36-month waiting period. Therefore, the historical rejection and associated requests for past consultation records and first-diagnosis certification are not supported as necessary for this claim. (3) Documentation (Clauses 7.2, 7.3 and 6.2): All mandatory and condition-specific documentation requirements have passed verification, including the requirements applicable to joint replacement and cashless pre-authorisation. There is no supported basis for a documentation query or rejection under IIB20. (4) Room rent (Clause 3.2): Rs 14,900 per day is within the permitted limit of Rs 25,000 per day; no room rent deduction is warranted. (5) Sum insured (Clause 3.1): The claimed amount of Rs 390,200 is within the available balance of Rs 2,500,000. (6) Non-payable items (Clause 5.6): None were identified. There is no supported basis for deducting pharmacy, consumables or other billed expenses. (7) Policy validity and provider eligibility (Clauses 8, 1.5 and 5.2): Both requirements have passed verification. Recommend the full claimed amount of Rs 390,200 for approval, subject to human underwriter review. No directly comparable approved precedent is available in the supplied knowledge base; there is insufficient evidence in KB to establish any additional exclusions or deductions. The recommendation is based on the verified pre-check results and the material differences between this claim and the rejected precedents."
+  },
+  "citation_check": {
+    "citations": 5,
+    "invalid_claim_ids": [],
+    "invalid_clauses": [],
+    "valid_rate": 1.0
+  },
+  "context": {
+    "precedents": [
+      {
+        "id": "CLM-0812",
+        "score": 0.0413,
+        "text": "Claim CLM-0812: cashless claim, Primary osteoarthritis, right knee (ICD-10 M17.11), procedure: Total knee replacement.\nMember age 39 M, Hyderabad; plan Elite SI Rs 2,500,000; policy 2023-12-21 to 2025-12-20; prior paid this year Rs 0; declared conditions: none.\nProvider Lifeline Medical Centre (network=True). Admitted 2025-03-03, discharged 2025-03-08, submitted 2025-03-31.\nClinical notes: As per discharge summary.\nClaimed Rs 274,700; room rent Rs 14,100/day. Line items: Room rent Rs 70,500; Total knee replacement Rs 124,500; Pharmacy & consumables Rs 49,800; Investigations Rs 29,900.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl02 (Specified disease/procedure waiting period).\nUnderwriter rationale: Total knee replacement is on the specified-disease list with a 24-month waiting period; policy age 438 days (Policy 4.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0023",
+        "score": 0.0411,
+        "text": "Claim CLM-0023: cashless claim, Primary osteoarthritis, right knee (ICD-10 M17.11), procedure: Total knee replacement.\nMember age 45 F, Lucknow; plan Premier SI Rs 1,000,000; policy 2024-10-23 to 2025-10-23; prior paid this year Rs 0; declared conditions: none.\nProvider City Care Hospital (network=True). Admitted 2025-09-15, discharged 2025-09-20, submitted 2025-09-30.\nClinical notes: As per discharge summary.\nClaimed Rs 356,400; room rent Rs 4,200/day. Line items: Room rent Rs 21,000; Total knee replacement Rs 204,500; Pharmacy & consumables Rs 81,800; Investigations Rs 49,100.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl02 (Specified disease/procedure waiting period).\nUnderwriter rationale: Total knee replacement is on the specified-disease list with a 24-month waiting period; policy age 327 days (Policy 4.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0974",
+        "score": 0.0406,
+        "text": "Claim CLM-0974: cashless claim, Primary osteoarthritis, right knee (ICD-10 M17.11), procedure: Total knee replacement.\nMember age 36 M, Delhi; plan Elite SI Rs 2,500,000; policy 2024-01-30 to 2025-01-29; prior paid this year Rs 0; declared conditions: none.\nProvider Apex Multispeciality Hospital (network=True). Admitted 2024-06-06, discharged 2024-06-11, submitted 2024-07-04.\nClinical notes: As per discharge summary.\nClaimed Rs 335,700; room rent Rs 14,900/day. Line items: Room rent Rs 74,500; Total knee replacement Rs 159,300; Pharmacy & consumables Rs 63,700; Investigations Rs 38,200.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl02 (Specified disease/procedure waiting period).\nUnderwriter rationale: Total knee replacement is on the specified-disease list with a 24-month waiting period; policy age 128 days (Policy 4.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0042",
+        "score": 0.0401,
+        "text": "Claim CLM-0042: cashless claim, Primary osteoarthritis, right knee (ICD-10 M17.11), procedure: Total knee replacement.\nMember age 53 F, Mumbai; plan Elite SI Rs 2,500,000; policy 2024-10-13 to 2025-10-13; prior paid this year Rs 0; declared conditions: none.\nProvider Apex Multispeciality Hospital (network=True). Admitted 2025-08-20, discharged 2025-08-25, submitted 2025-09-10.\nClinical notes: As per discharge summary.\nClaimed Rs 351,200; room rent Rs 13,400/day. Line items: Room rent Rs 67,000; Total knee replacement Rs 173,300; Pharmacy & consumables Rs 69,300; Investigations Rs 41,600.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl01 (Pre-Existing Diseases).\nInformation gaps: Past consultation papers / prescriptions for the condition; Treating doctor's certificate on date of first diagnosis.\nUnderwriter rationale: Policy only 311 days old. Primary osteoarthritis, right knee is a chronic condition; records indicate diagnosis before inception. Falls within 36-month pre-existing disease waiting period (Policy 4.1).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0043",
+        "score": 0.0391,
+        "text": "Claim CLM-0043: cashless claim, Primary osteoarthritis, right knee (ICD-10 M17.11), procedure: Total knee replacement.\nMember age 6 M, Delhi; plan Classic SI Rs 500,000; policy 2023-05-10 to 2024-05-09; prior paid this year Rs 0; declared conditions: hypothyroidism.\nProvider Lifeline Medical Centre (network=True). Admitted 2024-03-29, discharged 2024-04-03, submitted 2024-04-24.\nClinical notes: As per discharge summary.\nClaimed Rs 243,100; room rent Rs 3,900/day. Line items: Room rent Rs 19,500; Total knee replacement Rs 136,400; Pharmacy & consumables Rs 54,500; Investigations Rs 32,700.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl02 (Specified disease/procedure waiting period).\nUnderwriter rationale: Total knee replacement is on the specified-disease list with a 24-month waiting period; policy age 324 days (Policy 4.2).",
+        "contrast": false
+      }
+    ],
+    "policy": [
+      "POLICY-7.3",
+      "POLICY-7.2",
+      "POLICY-6.2"
+    ],
+    "prechecks": [
+      {
+        "check": "Mandatory documents",
+        "result": "PASS",
+        "detail": "All required documents present",
+        "clause": "7.2/7.3/6.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Policy in force on admission",
+        "result": "PASS",
+        "detail": "Policy 2017-10-21 to 2025-10-19; admission 2025-04-27",
+        "clause": "8",
+        "reason_code": ""
+      },
+      {
+        "check": "Pre-existing disease waiting (36 months)",
+        "result": "PASS",
+        "detail": "Policy age at admission 2745 days; M17.11 is a chronic condition",
+        "clause": "4.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Specified disease waiting (24 months)",
+        "result": "PASS",
+        "detail": "Policy age 2745 days",
+        "clause": "4.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Initial 30-day waiting",
+        "result": "PASS",
+        "detail": "Policy age 2745 days",
+        "clause": "4.4",
+        "reason_code": ""
+      },
+      {
+        "check": "Room rent cap (1% SI/day)",
+        "result": "PASS",
+        "detail": "Rs 14,900/day vs cap Rs 25,000/day",
+        "clause": "3.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Sum insured balance",
+        "result": "PASS",
+        "detail": "Claimed Rs 390,200 vs balance Rs 2,500,000",
+        "clause": "3.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Non-payable items",
+        "result": "PASS",
+        "detail": "None found",
+        "clause": "5.6",
+        "reason_code": ""
+      },
+      {
+        "check": "Provider eligible",
+        "result": "PASS",
+        "detail": "City Care Hospital",
+        "clause": "1.5/5.2",
+        "reason_code": ""
+      }
+    ]
+  }
+}

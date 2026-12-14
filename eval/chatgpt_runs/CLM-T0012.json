@@ -1,0 +1,193 @@
+{
+  "claim_id": "CLM-T0012",
+  "question": "What parts of claims like this one should be rejected, and what information is missing?",
+  "answer": {
+    "summary": "Claim CLM-T0012 is a reimbursement claim for cosmetic rhinoplasty amounting to Rs 145,400. All verified pre-checks have passed except the cosmetic surgery exclusion under Policy 5.3 (Excl08). All five similar historical claims were rejected in full, with CLM-0142 and CLM-0524 providing particularly relevant precedents based on plan type, procedure, documentation and financial characteristics.",
+    "information_gaps": [
+      {
+        "gap": "Confirmation of whether rhinoplasty was medically necessary or reconstructive rather than purely cosmetic.",
+        "why_it_matters": "Policy 5.3 permits coverage for reconstructive surgery following an accident, burns or cancer, or for certified medically necessary procedures. Although all mandatory documents are present, the supplied clinical notes do not explicitly establish whether any of these exceptions apply. There is insufficient evidence in KB to establish eligibility under these exceptions. The human underwriter should review the existing discharge summary and seek clarification from the treating physician if necessary before finalizing rejection.",
+        "clause": "5.3",
+        "precedent_claims": [
+          "CLM-0129",
+          "CLM-0387",
+          "CLM-0142",
+          "CLM-0969",
+          "CLM-0524"
+        ]
+      }
+    ],
+    "rejectable_parts": [
+      {
+        "part": "Rhinoplasty (cosmetic)",
+        "amount": 79500,
+        "reason": "The procedure is explicitly classified as cosmetic rhinoplasty, which is excluded unless a qualifying reconstructive or medical necessity exception applies.",
+        "reason_code": "Excl08",
+        "clause": "5.3",
+        "precedent_claims": [
+          "CLM-0129",
+          "CLM-0387",
+          "CLM-0142",
+          "CLM-0969",
+          "CLM-0524"
+        ]
+      },
+      {
+        "part": "Room rent",
+        "amount": 15000,
+        "reason": "Hospitalization expenses associated with an excluded cosmetic procedure are rejectable if the primary procedure is confirmed as excluded. The room rent itself is within the permitted policy cap and is not subject to an independent room rent deduction. Historical precedents support rejection of the entire associated hospitalization expense.",
+        "reason_code": "Excl08",
+        "clause": "5.3",
+        "precedent_claims": [
+          "CLM-0129",
+          "CLM-0387",
+          "CLM-0142",
+          "CLM-0969",
+          "CLM-0524"
+        ]
+      },
+      {
+        "part": "Pharmacy & consumables",
+        "amount": 31800,
+        "reason": "Pharmacy and consumable expenses associated with the excluded cosmetic procedure are rejectable based on historical full-claim rejection decisions. The verified pre-check identifies no independently non-payable items.",
+        "reason_code": "Excl08",
+        "clause": "5.3",
+        "precedent_claims": [
+          "CLM-0129",
+          "CLM-0387",
+          "CLM-0142",
+          "CLM-0969",
+          "CLM-0524"
+        ]
+      },
+      {
+        "part": "Investigations",
+        "amount": 19100,
+        "reason": "Investigation expenses associated with the excluded cosmetic procedure are rejectable based on historical full-claim rejection decisions. There is insufficient evidence in KB that these investigations relate to a separate eligible medical condition.",
+        "reason_code": "Excl08",
+        "clause": "5.3",
+        "precedent_claims": [
+          "CLM-0129",
+          "CLM-0387",
+          "CLM-0142",
+          "CLM-0969",
+          "CLM-0524"
+        ]
+      }
+    ],
+    "recommended_action": "reject",
+    "confidence": "high",
+    "human_review_needed": true,
+    "answer_to_question": "The entire claimed amount of Rs 145,400 is potentially rejectable under Policy 5.3 using reason code Excl08, resulting in a proposed approved amount of Rs 0. This includes rhinoplasty (Rs 79,500), room rent (Rs 15,000), pharmacy and consumables (Rs 31,800), and investigations (Rs 19,100). All five historical precedents support full rejection. CLM-0142 is particularly relevant because it involves the same Elite plan, sum insured, cosmetic procedure, complete documentation and a comparable claim amount. CLM-0524 additionally demonstrates that treatment at a network hospital does not override the cosmetic surgery exclusion. No mandatory documents are missing, and no independent deductions are supported by the verified pre-check results. The only outstanding clinical verification is whether the procedure qualifies as medically necessary or reconstructive under Policy 5.3. High confidence reflects the consistency of the historical precedents, not independent confirmation of medical necessity. The human underwriter must verify the discharge summary before authorizing rejection. If the applicability of an exclusion exception remains uncertain, raise a consolidated query and place the claim on hold rather than immediately rejecting it. No additional grounds for rejection are supported by the supplied context."
+  },
+  "citation_check": {
+    "citations": 6,
+    "invalid_claim_ids": [],
+    "invalid_clauses": [],
+    "valid_rate": 1.0
+  },
+  "context": {
+    "precedents": [
+      {
+        "id": "CLM-0129",
+        "score": 0.0425,
+        "text": "Claim CLM-0129: reimbursement claim, Cosmetic surgery encounter (ICD-10 Z41.1), procedure: Rhinoplasty (cosmetic).\nMember age 58 M, Kolkata; plan Classic SI Rs 500,000; policy 2017-02-11 to 2024-02-10; prior paid this year Rs 0; declared conditions: none.\nProvider Metro Speciality Clinic (network=False). Admitted 2023-05-03, discharged 2023-05-04, submitted 2023-05-09.\nClinical notes: As per discharge summary.\nClaimed Rs 89,900; room rent Rs 2,500/day. Line items: Room rent Rs 2,500; Rhinoplasty (cosmetic) Rs 53,300; Pharmacy & consumables Rs 21,300; Investigations Rs 12,800.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl08 (Cosmetic or plastic Surgery).\nUnderwriter rationale: Cosmetic procedure; not for reconstruction after accident, burns or cancer (Policy 5.3).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0387",
+        "score": 0.0405,
+        "text": "Claim CLM-0387: reimbursement claim, Cosmetic surgery encounter (ICD-10 Z41.1), procedure: Rhinoplasty (cosmetic).\nMember age 16 M, Lucknow; plan Premier SI Rs 1,000,000; policy 2017-11-17 to 2024-11-15; prior paid this year Rs 0; declared conditions: none.\nProvider Metro Speciality Clinic (network=False). Admitted 2024-02-01, discharged 2024-02-02, submitted 2024-02-13.\nClinical notes: As per discharge summary.\nClaimed Rs 99,300; room rent Rs 9,100/day. Line items: Room rent Rs 9,100; Rhinoplasty (cosmetic) Rs 55,000; Pharmacy & consumables Rs 22,000; Investigations Rs 13,200.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl08 (Cosmetic or plastic Surgery).\nUnderwriter rationale: Cosmetic procedure; not for reconstruction after accident, burns or cancer (Policy 5.3).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0142",
+        "score": 0.0402,
+        "text": "Claim CLM-0142: reimbursement claim, Cosmetic surgery encounter (ICD-10 Z41.1), procedure: Rhinoplasty (cosmetic).\nMember age 32 M, Kochi; plan Elite SI Rs 2,500,000; policy 2018-02-11 to 2024-02-10; prior paid this year Rs 0; declared conditions: none.\nProvider Metro Speciality Clinic (network=False). Admitted 2023-09-04, discharged 2023-09-05, submitted 2023-09-26.\nClinical notes: As per discharge summary.\nClaimed Rs 150,400; room rent Rs 15,100/day. Line items: Room rent Rs 15,100; Rhinoplasty (cosmetic) Rs 82,500; Pharmacy & consumables Rs 33,000; Investigations Rs 19,800.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl08 (Cosmetic or plastic Surgery).\nUnderwriter rationale: Cosmetic procedure; not for reconstruction after accident, burns or cancer (Policy 5.3).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0969",
+        "score": 0.04,
+        "text": "Claim CLM-0969: reimbursement claim, Cosmetic surgery encounter (ICD-10 Z41.1), procedure: Rhinoplasty (cosmetic).\nMember age 6 M, Lucknow; plan Premier SI Rs 1,000,000; policy 2017-06-05 to 2025-06-03; prior paid this year Rs 0; declared conditions: none.\nProvider Metro Speciality Clinic (network=False). Admitted 2024-10-17, discharged 2024-10-18, submitted 2024-11-03.\nClinical notes: As per discharge summary.\nClaimed Rs 85,900; room rent Rs 5,200/day. Line items: Room rent Rs 5,200; Rhinoplasty (cosmetic) Rs 49,200; Pharmacy & consumables Rs 19,700; Investigations Rs 11,800.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl08 (Cosmetic or plastic Surgery).\nUnderwriter rationale: Cosmetic procedure; not for reconstruction after accident, burns or cancer (Policy 5.3).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0524",
+        "score": 0.0392,
+        "text": "Claim CLM-0524: reimbursement claim, Cosmetic surgery encounter (ICD-10 Z41.1), procedure: Rhinoplasty (cosmetic).\nMember age 8 F, Jaipur; plan Elite SI Rs 2,500,000; policy 2018-02-26 to 2025-02-24; prior paid this year Rs 0; declared conditions: none.\nProvider Apex Multispeciality Hospital (network=True). Admitted 2024-03-13, discharged 2024-03-14, submitted 2024-03-30.\nClinical notes: As per discharge summary.\nClaimed Rs 121,700; room rent Rs 20,100/day. Line items: Room rent Rs 20,100; Rhinoplasty (cosmetic) Rs 61,900; Pharmacy & consumables Rs 24,800; Investigations Rs 14,900.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl08 (Cosmetic or plastic Surgery).\nUnderwriter rationale: Cosmetic procedure; not for reconstruction after accident, burns or cancer (Policy 5.3).",
+        "contrast": false
+      }
+    ],
+    "policy": [
+      "POLICY-5.3",
+      "POLICY-7.3",
+      "POLICY-9.1"
+    ],
+    "prechecks": [
+      {
+        "check": "Mandatory documents",
+        "result": "PASS",
+        "detail": "All required documents present",
+        "clause": "7.2/7.3/6.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Policy in force on admission",
+        "result": "PASS",
+        "detail": "Policy 2017-02-04 to 2024-02-03; admission 2023-08-31",
+        "clause": "8",
+        "reason_code": ""
+      },
+      {
+        "check": "Initial 30-day waiting",
+        "result": "PASS",
+        "detail": "Policy age 2399 days",
+        "clause": "4.4",
+        "reason_code": ""
+      },
+      {
+        "check": "Cosmetic exclusion",
+        "result": "FLAG",
+        "detail": "Encounter coded as cosmetic surgery",
+        "clause": "5.3",
+        "reason_code": "Excl08"
+      },
+      {
+        "check": "Filing within 30 days",
+        "result": "PASS",
+        "detail": "Submitted 21 days after discharge",
+        "clause": "7.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Room rent cap (1% SI/day)",
+        "result": "PASS",
+        "detail": "Rs 15,000/day vs cap Rs 25,000/day",
+        "clause": "3.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Sum insured balance",
+        "result": "PASS",
+        "detail": "Claimed Rs 145,400 vs balance Rs 2,500,000",
+        "clause": "3.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Non-payable items",
+        "result": "PASS",
+        "detail": "None found",
+        "clause": "5.6",
+        "reason_code": ""
+      },
+      {
+        "check": "Provider eligible",
+        "result": "PASS",
+        "detail": "Lifeline Medical Centre",
+        "clause": "1.5/5.2",
+        "reason_code": ""
+      }
+    ]
+  }
+}

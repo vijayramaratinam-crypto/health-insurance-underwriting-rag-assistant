@@ -1,0 +1,163 @@
+{
+  "claim_id": "CLM-T0003",
+  "question": "What parts of claims like this one should be rejected, and what information is missing?",
+  "answer": {
+    "summary": "Claim CLM-T0003 is a reimbursement claim for ureteroscopic lithotripsy (URSL) for kidney stones, with a claimed amount of Rs 87,900. All verified pre-checks have passed except the room rent cap under Policy 3.2, requiring proportionate deductions on eligible expense categories. The claim most closely resembles CLM-0238 and CLM-0631, supporting partial approval rather than rejection.",
+    "information_gaps": [],
+    "rejectable_parts": [
+      {
+        "part": "Room rent",
+        "amount": 12800,
+        "reason": "The actual room rent of Rs 11,400 per day exceeds the verified eligible limit of Rs 5,000 per day. Applying the eligible-to-actual room rent ratio of 43.86% to the claimed room rent of Rs 22,800 results in an eligible amount of Rs 10,000 and a deduction of Rs 12,800.",
+        "reason_code": "IIB20",
+        "clause": "3.2",
+        "precedent_claims": [
+          "CLM-0238",
+          "CLM-0631",
+          "CLM-0918",
+          "CLM-0995"
+        ]
+      },
+      {
+        "part": "Ureteroscopic lithotripsy (URSL) procedure charges",
+        "amount": 22288,
+        "reason": "Policy 3.2 requires proportionate deduction of associated procedure charges when the actual room rent exceeds the eligible limit. Applying the eligible-to-actual room rent ratio to the claimed procedure charges of Rs 39,700 results in an eligible amount of approximately Rs 17,412 and a deduction of Rs 22,288.",
+        "reason_code": "IIB20",
+        "clause": "3.2",
+        "precedent_claims": [
+          "CLM-0238",
+          "CLM-0631",
+          "CLM-0918",
+          "CLM-0995"
+        ]
+      },
+      {
+        "part": "Investigation charges",
+        "amount": 5333,
+        "reason": "Investigation charges are subject to proportionate deduction under Policy 3.2. Applying the eligible-to-actual room rent ratio to the claimed investigation charges of Rs 9,500 results in an eligible amount of approximately Rs 4,167 and a deduction of Rs 5,333.",
+        "reason_code": "IIB20",
+        "clause": "3.2",
+        "precedent_claims": [
+          "CLM-0238",
+          "CLM-0631",
+          "CLM-0918",
+          "CLM-0995"
+        ]
+      }
+    ],
+    "recommended_action": "partially_approve",
+    "confidence": "high",
+    "human_review_needed": true,
+    "answer_to_question": "Recommend partial approval of the claim with proportionate deductions under Policy 3.2 using reason code IIB20. The financial assessment is: claimed amount Rs 87,900; room rent deduction Rs 12,800; procedure charges deduction Rs 22,288; investigation charges deduction Rs 5,333; pharmacy and consumables deduction Rs 0; total recommended deduction Rs 40,421; estimated payable amount Rs 47,479. Pharmacy and consumables worth Rs 15,900 must remain exempt from proportionate deductions under Policy 3.2. No information gaps have been identified because the verified mandatory and condition-specific documentation checks have passed, including the CT-KUB requirement under Policy 7.3. There is no supported basis for a pre-authorisation query, provider-related rejection or waiting-period rejection. CLM-0238 is the strongest precedent because it involves the same procedure, reimbursement claim type, Classic plan, sum insured, complete documentation and comparable room rent violation. CLM-0631, CLM-0918 and CLM-0995 further support the proportionate deduction methodology. CLM-0617 is a contrast case that was rejected under Policy 4.2 with reason code Excl02 because the 24-month waiting period had not been completed. That rejection does not apply to the current claim because its specified-disease waiting-period check has passed. The deduction amounts are derived from the verified room rent limits and supplied line-item amounts, using the unrounded ratio and rounding individual deductions to the nearest rupee. The exact contractual rounding methodology has insufficient evidence in KB. Human review is recommended because the proposed partial approval involves disallowance of claimed expenses. The final settlement decision remains with the human underwriter."
+  },
+  "citation_check": {
+    "citations": 6,
+    "invalid_claim_ids": [],
+    "invalid_clauses": [],
+    "valid_rate": 1.0
+  },
+  "context": {
+    "precedents": [
+      {
+        "id": "CLM-0238",
+        "score": 0.042,
+        "text": "Claim CLM-0238: reimbursement claim, Kidney stone (ICD-10 N20.0), procedure: Ureteroscopic lithotripsy (URSL).\nMember age 25 M, Hyderabad; plan Classic SI Rs 500,000; policy 2020-04-16 to 2025-04-15; prior paid this year Rs 0; declared conditions: none.\nProvider Sanjeevani Hospital (network=True). Admitted 2024-06-26, discharged 2024-06-28, submitted 2024-07-16.\nClinical notes: As per discharge summary.\nClaimed Rs 116,100; room rent Rs 11,800/day. Line items: Room rent Rs 23,600; Ureteroscopic lithotripsy (URSL) Rs 56,400; Pharmacy & consumables Rs 22,600; Investigations Rs 13,500.\nDocuments missing: none.\nDECISION: partially_approved (approved Rs 62,220); reason codes: IIB20 (Not covered under the Terms and Conditions of the contract).\nUnderwriter rationale: Room rent Rs 11,800/day exceeds cap Rs 5,000/day (1% of SI). Proportionate deduction (ratio 0.42) applied to room, procedure and investigation charges; pharmacy/consumables excluded from proportionate deduction (Policy 3.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0631",
+        "score": 0.04,
+        "text": "Claim CLM-0631: reimbursement claim, Kidney stone (ICD-10 N20.0), procedure: Ureteroscopic lithotripsy (URSL).\nMember age 5 F, Pune; plan Premier SI Rs 1,000,000; policy 2019-02-24 to 2025-02-22; prior paid this year Rs 0; declared conditions: none.\nProvider Apex Multispeciality Hospital (network=True). Admitted 2025-01-18, discharged 2025-01-20, submitted 2025-02-10.\nClinical notes: As per discharge summary.\nClaimed Rs 127,700; room rent Rs 23,500/day. Line items: Room rent Rs 47,000; Ureteroscopic lithotripsy (URSL) Rs 49,200; Pharmacy & consumables Rs 19,700; Investigations Rs 11,800.\nDocuments missing: none.\nDECISION: partially_approved (approved Rs 65,660); reason codes: IIB20 (Not covered under the Terms and Conditions of the contract).\nUnderwriter rationale: Room rent Rs 23,500/day exceeds cap Rs 10,000/day (1% of SI). Proportionate deduction (ratio 0.43) applied to room, procedure and investigation charges; pharmacy/consumables excluded from proportionate deduction (Policy 3.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0918",
+        "score": 0.0379,
+        "text": "Claim CLM-0918: cashless claim, Kidney stone (ICD-10 N20.0), procedure: Ureteroscopic lithotripsy (URSL).\nMember age 18 F, Hyderabad; plan Elite SI Rs 2,500,000; policy 2016-12-08 to 2024-12-06; prior paid this year Rs 0; declared conditions: hypertension.\nProvider Sanjeevani Hospital (network=True). Admitted 2024-10-13, discharged 2024-10-15, submitted 2024-10-26.\nClinical notes: As per discharge summary.\nClaimed Rs 164,900; room rent Rs 42,800/day. Line items: Room rent Rs 85,600; Ureteroscopic lithotripsy (URSL) Rs 48,400; Pharmacy & consumables Rs 19,300; Investigations Rs 11,600.\nDocuments missing: none.\nDECISION: partially_approved (approved Rs 104,350); reason codes: IIB20 (Not covered under the Terms and Conditions of the contract).\nUnderwriter rationale: Room rent Rs 42,800/day exceeds cap Rs 25,000/day (1% of SI). Proportionate deduction (ratio 0.58) applied to room, procedure and investigation charges; pharmacy/consumables excluded from proportionate deduction (Policy 3.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0995",
+        "score": 0.0371,
+        "text": "Claim CLM-0995: cashless claim, Kidney stone (ICD-10 N20.0), procedure: Ureteroscopic lithotripsy (URSL).\nMember age 60 F, Kolkata; plan Basic SI Rs 300,000; policy 2017-07-04 to 2025-07-02; prior paid this year Rs 0; declared conditions: none.\nProvider Apex Multispeciality Hospital (network=True). Admitted 2024-07-07, discharged 2024-07-09, submitted 2024-07-22.\nClinical notes: As per discharge summary.\nClaimed Rs 85,000; room rent Rs 5,600/day. Line items: Room rent Rs 11,200; Ureteroscopic lithotripsy (URSL) Rs 45,000; Pharmacy & consumables Rs 18,000; Investigations Rs 10,800.\nDocuments missing: none.\nDECISION: partially_approved (approved Rs 53,890); reason codes: IIB20 (Not covered under the Terms and Conditions of the contract).\nUnderwriter rationale: Room rent Rs 5,600/day exceeds cap Rs 3,000/day (1% of SI). Proportionate deduction (ratio 0.54) applied to room, procedure and investigation charges; pharmacy/consumables excluded from proportionate deduction (Policy 3.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0617",
+        "score": 0.037,
+        "text": "Claim CLM-0617: reimbursement claim, Kidney stone (ICD-10 N20.0), procedure: Ureteroscopic lithotripsy (URSL).\nMember age 76 F, Delhi; plan Classic SI Rs 500,000; policy 2022-06-13 to 2024-06-12; prior paid this year Rs 0; declared conditions: none.\nProvider Apex Multispeciality Hospital (network=True). Admitted 2023-07-11, discharged 2023-07-13, submitted 2023-08-01.\nClinical notes: As per discharge summary.\nClaimed Rs 81,300; room rent Rs 2,500/day. Line items: Room rent Rs 5,000; Ureteroscopic lithotripsy (URSL) Rs 46,500; Pharmacy & consumables Rs 18,600; Investigations Rs 11,200.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl02 (Specified disease/procedure waiting period).\nUnderwriter rationale: Ureteroscopic lithotripsy (URSL) is on the specified-disease list with a 24-month waiting period; policy age 393 days (Policy 4.2).",
+        "contrast": false
+      }
+    ],
+    "policy": [
+      "POLICY-3.2",
+      "POLICY-7.3",
+      "POLICY-6.2"
+    ],
+    "prechecks": [
+      {
+        "check": "Mandatory documents",
+        "result": "PASS",
+        "detail": "All required documents present",
+        "clause": "7.2/7.3/6.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Policy in force on admission",
+        "result": "PASS",
+        "detail": "Policy 2017-10-24 to 2024-10-22; admission 2024-08-21",
+        "clause": "8",
+        "reason_code": ""
+      },
+      {
+        "check": "Specified disease waiting (24 months)",
+        "result": "PASS",
+        "detail": "Policy age 2493 days",
+        "clause": "4.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Initial 30-day waiting",
+        "result": "PASS",
+        "detail": "Policy age 2493 days",
+        "clause": "4.4",
+        "reason_code": ""
+      },
+      {
+        "check": "Filing within 30 days",
+        "result": "PASS",
+        "detail": "Submitted 15 days after discharge",
+        "clause": "7.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Room rent cap (1% SI/day)",
+        "result": "FLAG",
+        "detail": "Rs 11,400/day vs cap Rs 5,000/day",
+        "clause": "3.2",
+        "reason_code": "IIB20"
+      },
+      {
+        "check": "Sum insured balance",
+        "result": "PASS",
+        "detail": "Claimed Rs 87,900 vs balance Rs 500,000",
+        "clause": "3.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Non-payable items",
+        "result": "PASS",
+        "detail": "None found",
+        "clause": "5.6",
+        "reason_code": ""
+      },
+      {
+        "check": "Provider eligible",
+        "result": "PASS",
+        "detail": "Shree Krishna Nursing Home",
+        "clause": "1.5/5.2",
+        "reason_code": ""
+      }
+    ]
+  }
+}

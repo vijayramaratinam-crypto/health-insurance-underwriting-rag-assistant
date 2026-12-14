@@ -1,0 +1,171 @@
+{
+  "claim_id": "CLM-T0024",
+  "question": "What parts of claims like this one should be rejected, and what information is missing?",
+  "answer": {
+    "summary": "Claim CLM-T0024 is a cashless claim for inpatient glycaemic stabilisation for Type 2 diabetes with hyperglycaemia, with a claimed amount of Rs 108,700. Although all mandatory documentation and other eligibility pre-checks have passed, the clinical history of diabetes for six years contradicts the proposal declaration of no pre-existing conditions. The claim is within the 60-month moratorium period, creating a potential ground for rejection due to material non-disclosure under Clause 9.1 (IIB16).",
+    "information_gaps": [
+      {
+        "gap": "Original proposal form and signed health declaration",
+        "why_it_matters": "The proposal form must be reviewed to establish whether the member failed to disclose the pre-existing diabetes condition at policy inception. The disclosure discrepancy is flagged by the verified pre-check, but the original declaration should be examined before confirming material non-disclosure.",
+        "clause": "9.1",
+        "precedent_claims": [
+          "CLM-0076",
+          "CLM-0820",
+          "CLM-0275",
+          "CLM-0889"
+        ]
+      },
+      {
+        "gap": "Historical diabetes diagnosis and treatment records",
+        "why_it_matters": "The clinical notes state that the member has been a known case of diabetes for six years. Earlier consultation records, diagnostic reports, prescriptions and treatment records are required to substantiate the existence and knowledge of the condition before policy inception.",
+        "clause": "9.1",
+        "precedent_claims": [
+          "CLM-0076",
+          "CLM-0820",
+          "CLM-0275",
+          "CLM-0889"
+        ]
+      },
+      {
+        "gap": "Member clarification regarding the disclosure discrepancy",
+        "why_it_matters": "The member should be given an opportunity to explain the inconsistency between the clinical history and the proposal declaration. Whether material information was actually suppressed cannot be conclusively established from the supplied context alone; insufficient evidence in KB for a definitive determination without further verification.",
+        "clause": "9.1",
+        "precedent_claims": [
+          "CLM-0076",
+          "CLM-0820",
+          "CLM-0275",
+          "CLM-0889"
+        ]
+      }
+    ],
+    "rejectable_parts": [
+      {
+        "part": "Entire claim, including room rent, inpatient glycaemic stabilisation, pharmacy and consumables, and investigations",
+        "amount": 108700,
+        "reason": "Potential suppression of material information concerning pre-existing Type 2 diabetes. The verified pre-check establishes a disclosure inconsistency and a policy age of 1492 days at admission, which is within the 60-month moratorium period. Clause 9.1 permits rejection for material non-disclosure. All four rejection precedents contain the same decisive facts: a six-year clinical history, no declared illness and coverage within the moratorium period. Full rejection is therefore supported by precedent, subject to verification of material non-disclosure and senior underwriter approval. Passing the 36-month pre-existing disease waiting period does not eliminate the separate disclosure requirement under Clause 9.1.",
+        "reason_code": "IIB16",
+        "clause": "9.1",
+        "precedent_claims": [
+          "CLM-0076",
+          "CLM-0820",
+          "CLM-0275",
+          "CLM-0889"
+        ]
+      }
+    ],
+    "recommended_action": "raise_query",
+    "confidence": "high",
+    "human_review_needed": true,
+    "answer_to_question": "The entire claim of Rs 108,700 is potentially rejectable under Clause 9.1 using reason code IIB16 (Suppression of Material Information). The claim closely resembles CLM-0076, CLM-0820, CLM-0275 and CLM-0889, all of which were fully rejected for undeclared diabetes within the 60-month moratorium period. CLM-0820 and CLM-0275 are particularly relevant because their policy durations at admission are closer to the current claim. The approved contrast case CLM-0257 is distinguishable because its admission occurred beyond the 60-month period measured from the stated policy inception, and its clinical notes did not establish a comparable disclosure discrepancy. However, the original proposal form, historical treatment records and member clarification should be obtained through a consolidated query before issuing a final rejection. No mandatory claim documents are missing according to the verified pre-check. No independent deductions are supported for room rent, sum insured, non-payable items, waiting periods, pre-authorisation or provider eligibility because the corresponding pre-checks have passed. There is insufficient evidence in KB to establish proven fraud or apply IIB13. High confidence applies to identifying the material non-disclosure risk and the appropriate policy clause, not to conclusively establishing suppression. The claim should remain on hold pending verification and senior underwriter review."
+  },
+  "citation_check": {
+    "citations": 6,
+    "invalid_claim_ids": [],
+    "invalid_clauses": [],
+    "valid_rate": 1.0
+  },
+  "context": {
+    "precedents": [
+      {
+        "id": "CLM-0076",
+        "score": 0.042,
+        "text": "Claim CLM-0076: cashless claim, Type 2 diabetes with hyperglycaemia (ICD-10 E11.65), procedure: Inpatient glycaemic stabilisation.\nMember age 27 F, Mumbai; plan Classic SI Rs 500,000; policy 2022-04-26 to 2024-04-25; prior paid this year Rs 0; declared conditions: none.\nProvider City Care Hospital (network=True). Admitted 2023-07-22, discharged 2023-07-25, submitted 2023-08-03.\nClinical notes: Known case of the condition for 6 years.\nClaimed Rs 56,800; room rent Rs 3,600/day. Line items: Room rent Rs 10,800; Inpatient glycaemic stabilisation Rs 28,100; Pharmacy & consumables Rs 11,200; Investigations Rs 6,700.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: IIB16 (Suppression of Material Information).\nInformation gaps: Proposal form health declaration; Earlier treatment records referenced in discharge summary.\nUnderwriter rationale: Discharge summary notes the condition as 'known case for 6 years' but the proposal declared no illness. Material non-disclosure (Policy 9.1); refer to senior underwriter as policy is within the 60-month moratorium.",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0820",
+        "score": 0.041,
+        "text": "Claim CLM-0820: cashless claim, Type 2 diabetes with hyperglycaemia (ICD-10 E11.65), procedure: Inpatient glycaemic stabilisation.\nMember age 20 M, Kolkata; plan Premier SI Rs 1,000,000; policy 2020-12-16 to 2024-12-15; prior paid this year Rs 0; declared conditions: none.\nProvider City Care Hospital (network=True). Admitted 2024-10-21, discharged 2024-10-24, submitted 2024-11-12.\nClinical notes: Known case of the condition for 6 years.\nClaimed Rs 65,400; room rent Rs 4,700/day. Line items: Room rent Rs 14,100; Inpatient glycaemic stabilisation Rs 31,300; Pharmacy & consumables Rs 12,500; Investigations Rs 7,500.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: IIB16 (Suppression of Material Information).\nInformation gaps: Proposal form health declaration; Earlier treatment records referenced in discharge summary.\nUnderwriter rationale: Discharge summary notes the condition as 'known case for 6 years' but the proposal declared no illness. Material non-disclosure (Policy 9.1); refer to senior underwriter as policy is within the 60-month moratorium.",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0275",
+        "score": 0.041,
+        "text": "Claim CLM-0275: cashless claim, Type 2 diabetes with hyperglycaemia (ICD-10 E11.65), procedure: Inpatient glycaemic stabilisation.\nMember age 21 M, Lucknow; plan Classic SI Rs 500,000; policy 2021-05-01 to 2025-04-30; prior paid this year Rs 0; declared conditions: none.\nProvider Apex Multispeciality Hospital (network=True). Admitted 2025-04-22, discharged 2025-04-25, submitted 2025-05-10.\nClinical notes: Known case of the condition for 6 years.\nClaimed Rs 45,800; room rent Rs 2,800/day. Line items: Room rent Rs 8,400; Inpatient glycaemic stabilisation Rs 22,800; Pharmacy & consumables Rs 9,100; Investigations Rs 5,500.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: IIB16 (Suppression of Material Information).\nInformation gaps: Proposal form health declaration; Earlier treatment records referenced in discharge summary.\nUnderwriter rationale: Discharge summary notes the condition as 'known case for 6 years' but the proposal declared no illness. Material non-disclosure (Policy 9.1); refer to senior underwriter as policy is within the 60-month moratorium.",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0889",
+        "score": 0.0408,
+        "text": "Claim CLM-0889: cashless claim, Type 2 diabetes with hyperglycaemia (ICD-10 E11.65), procedure: Inpatient glycaemic stabilisation.\nMember age 36 M, Coimbatore; plan Classic SI Rs 500,000; policy 2021-07-29 to 2024-07-28; prior paid this year Rs 0; declared conditions: none.\nProvider Sanjeevani Hospital (network=True). Admitted 2023-12-08, discharged 2023-12-11, submitted 2023-12-19.\nClinical notes: Known case of the condition for 6 years.\nClaimed Rs 52,200; room rent Rs 2,400/day. Line items: Room rent Rs 7,200; Inpatient glycaemic stabilisation Rs 27,400; Pharmacy & consumables Rs 11,000; Investigations Rs 6,600.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: IIB16 (Suppression of Material Information).\nInformation gaps: Proposal form health declaration; Earlier treatment records referenced in discharge summary.\nUnderwriter rationale: Discharge summary notes the condition as 'known case for 6 years' but the proposal declared no illness. Material non-disclosure (Policy 9.1); refer to senior underwriter as policy is within the 60-month moratorium.",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0257",
+        "score": 0.0247,
+        "text": "Claim CLM-0257: cashless claim, Type 2 diabetes with hyperglycaemia (ICD-10 E11.65), procedure: Inpatient glycaemic stabilisation.\nMember age 47 M, Mumbai; plan Premier SI Rs 1,000,000; policy 2019-11-29 to 2025-11-27; prior paid this year Rs 0; declared conditions: hypertension.\nProvider Lifeline Medical Centre (network=True). Admitted 2025-03-21, discharged 2025-03-24, submitted 2025-04-12.\nClinical notes: As per discharge summary.\nClaimed Rs 76,800; room rent Rs 6,700/day. Line items: Room rent Rs 20,100; Inpatient glycaemic stabilisation Rs 34,600; Pharmacy & consumables Rs 13,800; Investigations Rs 8,300.\nDocuments missing: none.\nDECISION: approved (approved Rs 76,800); reason codes: none.\nUnderwriter rationale: All mandatory documents present; diagnosis, line items and treatment are consistent; admission within policy period; no waiting period or exclusion applies.",
+        "contrast": true
+      }
+    ],
+    "policy": [
+      "POLICY-9.1",
+      "POLICY-6.2",
+      "POLICY-7.3"
+    ],
+    "prechecks": [
+      {
+        "check": "Mandatory documents",
+        "result": "PASS",
+        "detail": "All required documents present",
+        "clause": "7.2/7.3/6.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Policy in force on admission",
+        "result": "PASS",
+        "detail": "Policy 2020-08-02 to 2025-08-01; admission 2024-09-02",
+        "clause": "8",
+        "reason_code": ""
+      },
+      {
+        "check": "Pre-existing disease waiting (36 months)",
+        "result": "PASS",
+        "detail": "Policy age at admission 1492 days; E11.65 is a chronic condition",
+        "clause": "4.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Initial 30-day waiting",
+        "result": "PASS",
+        "detail": "Policy age 1492 days",
+        "clause": "4.4",
+        "reason_code": ""
+      },
+      {
+        "check": "Disclosure consistency",
+        "result": "FLAG",
+        "detail": "Clinical notes say 'Known case of the condition for 6 years.' but proposal declared none; policy age 1492 days (moratorium 60 months)",
+        "clause": "9.1",
+        "reason_code": "IIB16"
+      },
+      {
+        "check": "Room rent cap (1% SI/day)",
+        "result": "PASS",
+        "detail": "Rs 19,600/day vs cap Rs 25,000/day",
+        "clause": "3.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Sum insured balance",
+        "result": "PASS",
+        "detail": "Claimed Rs 108,700 vs balance Rs 2,500,000",
+        "clause": "3.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Non-payable items",
+        "result": "PASS",
+        "detail": "None found",
+        "clause": "5.6",
+        "reason_code": ""
+      },
+      {
+        "check": "Provider eligible",
+        "result": "PASS",
+        "detail": "Sanjeevani Hospital",
+        "clause": "1.5/5.2",
+        "reason_code": ""
+      }
+    ]
+  }
+}

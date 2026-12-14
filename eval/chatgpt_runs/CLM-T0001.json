@@ -1,0 +1,140 @@
+{
+  "claim_id": "CLM-T0001",
+  "question": "What parts of claims like this one should be rejected, and what information is missing?",
+  "answer": {
+    "summary": "Claim CLM-T0001 is a reimbursement claim for laparoscopic cholecystectomy for gallstones, with a total claimed amount of Rs 97,100. All verified eligibility and financial pre-checks have passed, except for two mandatory documentation requirements. The claim resembles CLM-0899 in documentation deficiencies and CLM-0978 in policy eligibility and financial characteristics, supporting a consolidated query rather than rejection.",
+    "information_gaps": [
+      {
+        "gap": "Missing discharge summary",
+        "why_it_matters": "The discharge summary is mandatory for all claims and is required to verify the diagnosis, hospitalization, treatment performed and consistency of claimed expenses. The clinical notes explicitly reference the discharge summary, but the document is unavailable. In CLM-0899, the same deficiency resulted in a query rather than rejection.",
+        "clause": "7.2",
+        "precedent_claims": [
+          "CLM-0899"
+        ]
+      },
+      {
+        "gap": "Missing ultrasound report",
+        "why_it_matters": "An ultrasound report is a mandatory condition-specific document for gallstones. Its absence prevents verification of the reported diagnosis and assessment of the supporting clinical evidence for laparoscopic cholecystectomy. In CLM-0899, the missing ultrasound report was addressed through a consolidated documentation query.",
+        "clause": "7.3",
+        "precedent_claims": [
+          "CLM-0899"
+        ]
+      }
+    ],
+    "rejectable_parts": [],
+    "recommended_action": "raise_query",
+    "confidence": "high",
+    "human_review_needed": false,
+    "answer_to_question": "No part of the Rs 97,100 claim currently qualifies for rejection or deduction based on the available evidence. The room rent of Rs 3,600, laparoscopic cholecystectomy charges of Rs 57,000, pharmacy and consumables charges of Rs 22,800, and investigation charges of Rs 13,700 have no identified grounds for deduction at this stage. The room rent is within the permitted cap (Clause 3.2), the claimed amount is within the available sum insured (Clause 3.1), and no non-payable items have been identified (Clause 5.6). Although CLM-0961, CLM-0777 and CLM-0265 involved the same diagnosis and surgical procedure, those claims were rejected under Clause 4.2 with reason code Excl02 because their policy ages were 647, 628 and 306 days respectively, falling within the 24-month specified-disease waiting period. CLM-T0001 has a verified policy age of 2781 days and has passed this waiting-period requirement. Therefore, Excl02 is not applicable. CLM-0899 is the most relevant precedent for the documentation deficiencies, while CLM-0978 is the most relevant precedent for potential approval after documentation is completed. There is insufficient evidence in KB to establish a pre-authorisation violation under Clause 6.2 or apply reason code IIB20. Raise one consolidated query requesting the discharge summary (Clause 7.2) and ultrasound report (Clause 7.3), and place the entire Rs 97,100 claim on hold until the documents are received and reviewed. The amount on hold must not be treated as a rejected or deducted amount. Confidence is high in the recommended query action, not in final claim admissibility. No mandatory human-review escalation criteria are currently triggered, but the final claim decision remains with the human underwriter."
+  },
+  "citation_check": {
+    "citations": 7,
+    "invalid_claim_ids": [],
+    "invalid_clauses": [],
+    "valid_rate": 1.0
+  },
+  "context": {
+    "precedents": [
+      {
+        "id": "CLM-0961",
+        "score": 0.0415,
+        "text": "Claim CLM-0961: reimbursement claim, Gallstones without obstruction (ICD-10 K80.20), procedure: Laparoscopic cholecystectomy.\nMember age 58 M, Jaipur; plan Classic SI Rs 500,000; policy 2023-11-11 to 2025-11-10; prior paid this year Rs 0; declared conditions: none.\nProvider City Care Hospital (network=True). Admitted 2025-08-19, discharged 2025-08-21, submitted 2025-08-29.\nClinical notes: As per discharge summary.\nClaimed Rs 113,200; room rent Rs 4,300/day. Line items: Room rent Rs 8,600; Laparoscopic cholecystectomy Rs 63,800; Pharmacy & consumables Rs 25,500; Investigations Rs 15,300.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl02 (Specified disease/procedure waiting period).\nUnderwriter rationale: Laparoscopic cholecystectomy is on the specified-disease list with a 24-month waiting period; policy age 647 days (Policy 4.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0777",
+        "score": 0.0406,
+        "text": "Claim CLM-0777: reimbursement claim, Gallstones without obstruction (ICD-10 K80.20), procedure: Laparoscopic cholecystectomy.\nMember age 14 F, Bengaluru; plan Elite SI Rs 2,500,000; policy 2022-12-20 to 2024-12-19; prior paid this year Rs 0; declared conditions: none.\nProvider Metro Speciality Clinic (network=False). Admitted 2024-09-08, discharged 2024-09-10, submitted 2024-10-05.\nClinical notes: As per discharge summary.\nClaimed Rs 111,700; room rent Rs 11,100/day. Line items: Room rent Rs 22,200; Laparoscopic cholecystectomy Rs 54,600; Pharmacy & consumables Rs 21,800; Investigations Rs 13,100.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl02 (Specified disease/procedure waiting period).\nUnderwriter rationale: Laparoscopic cholecystectomy is on the specified-disease list with a 24-month waiting period; policy age 628 days (Policy 4.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0265",
+        "score": 0.0404,
+        "text": "Claim CLM-0265: reimbursement claim, Gallstones without obstruction (ICD-10 K80.20), procedure: Laparoscopic cholecystectomy.\nMember age 35 M, Ahmedabad; plan Elite SI Rs 2,500,000; policy 2023-04-23 to 2024-04-22; prior paid this year Rs 0; declared conditions: none.\nProvider Lifeline Medical Centre (network=True). Admitted 2024-02-23, discharged 2024-02-25, submitted 2024-02-28.\nClinical notes: As per discharge summary.\nClaimed Rs 110,300; room rent Rs 17,000/day. Line items: Room rent Rs 34,000; Laparoscopic cholecystectomy Rs 46,500; Pharmacy & consumables Rs 18,600; Investigations Rs 11,200.\nDocuments missing: none.\nDECISION: rejected (approved Rs 0); reason codes: Excl02 (Specified disease/procedure waiting period).\nUnderwriter rationale: Laparoscopic cholecystectomy is on the specified-disease list with a 24-month waiting period; policy age 306 days (Policy 4.2).",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0899",
+        "score": 0.0401,
+        "text": "Claim CLM-0899: cashless claim, Gallstones without obstruction (ICD-10 K80.20), procedure: Laparoscopic cholecystectomy.\nMember age 36 F, Bengaluru; plan Classic SI Rs 500,000; policy 2020-10-28 to 2024-10-27; prior paid this year Rs 0; declared conditions: none.\nProvider Sanjeevani Hospital (network=True). Admitted 2024-09-01, discharged 2024-09-03, submitted 2024-09-06.\nClinical notes: As per discharge summary.\nClaimed Rs 129,600; room rent Rs 4,600/day. Line items: Room rent Rs 9,200; Laparoscopic cholecystectomy Rs 73,400; Pharmacy & consumables Rs 29,400; Investigations Rs 17,600.\nDocuments missing: discharge_summary, final_hospital_bill, ultrasound_report.\nDECISION: query_raised (approved Rs 0); reason codes: none.\nInformation gaps: Missing discharge summary; Missing final hospital bill; Missing ultrasound report.\nUnderwriter rationale: File incomplete. Single consolidated query raised to member/hospital; claim to be re-assessed on receipt.",
+        "contrast": false
+      },
+      {
+        "id": "CLM-0978",
+        "score": 0.0396,
+        "text": "Claim CLM-0978: reimbursement claim, Gallstones without obstruction (ICD-10 K80.20), procedure: Laparoscopic cholecystectomy.\nMember age 70 M, Lucknow; plan Basic SI Rs 300,000; policy 2016-11-26 to 2023-11-25; prior paid this year Rs 0; declared conditions: none.\nProvider City Care Hospital (network=True). Admitted 2023-08-28, discharged 2023-08-30, submitted 2023-09-05.\nClinical notes: As per discharge summary.\nClaimed Rs 98,300; room rent Rs 2,600/day. Line items: Room rent Rs 5,200; Laparoscopic cholecystectomy Rs 56,800; Pharmacy & consumables Rs 22,700; Investigations Rs 13,600.\nDocuments missing: none.\nDECISION: approved (approved Rs 98,300); reason codes: none.\nUnderwriter rationale: All mandatory documents present; diagnosis, line items and treatment are consistent; admission within policy period; no waiting period or exclusion applies.",
+        "contrast": false
+      }
+    ],
+    "policy": [
+      "POLICY-7.2",
+      "POLICY-7.3",
+      "POLICY-6.2"
+    ],
+    "prechecks": [
+      {
+        "check": "Mandatory documents",
+        "result": "FLAG",
+        "detail": "Missing: discharge_summary, ultrasound_report",
+        "clause": "7.2/7.3/6.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Policy in force on admission",
+        "result": "PASS",
+        "detail": "Policy 2015-11-02 to 2023-10-31; admission 2023-06-14",
+        "clause": "8",
+        "reason_code": ""
+      },
+      {
+        "check": "Specified disease waiting (24 months)",
+        "result": "PASS",
+        "detail": "Policy age 2781 days",
+        "clause": "4.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Initial 30-day waiting",
+        "result": "PASS",
+        "detail": "Policy age 2781 days",
+        "clause": "4.4",
+        "reason_code": ""
+      },
+      {
+        "check": "Filing within 30 days",
+        "result": "PASS",
+        "detail": "Submitted 5 days after discharge",
+        "clause": "7.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Room rent cap (1% SI/day)",
+        "result": "PASS",
+        "detail": "Rs 1,800/day vs cap Rs 3,000/day",
+        "clause": "3.2",
+        "reason_code": ""
+      },
+      {
+        "check": "Sum insured balance",
+        "result": "PASS",
+        "detail": "Claimed Rs 97,100 vs balance Rs 300,000",
+        "clause": "3.1",
+        "reason_code": ""
+      },
+      {
+        "check": "Non-payable items",
+        "result": "PASS",
+        "detail": "None found",
+        "clause": "5.6",
+        "reason_code": ""
+      },
+      {
+        "check": "Provider eligible",
+        "result": "PASS",
+        "detail": "Shree Krishna Nursing Home",
+        "clause": "1.5/5.2",
+        "reason_code": ""
+      }
+    ]
+  }
+}
