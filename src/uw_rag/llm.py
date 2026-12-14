@@ -15,6 +15,7 @@ DEFAULTS = {
 
 
 TIMEOUT = float(os.getenv("LLM_TIMEOUT_S", "60"))  # never hang the UI
+RETRIES = int(os.getenv("LLM_RETRIES", "4"))  # SDK retries 429/5xx (e.g. Gemini 503 "overloaded") with backoff
 
 
 def provider() -> str:
@@ -40,13 +41,13 @@ def chat(system: str, user: str) -> str:
         client = AzureOpenAI(api_key=os.environ["AZURE_OPENAI_API_KEY"],
                              azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
                              api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-10-21"),
-                             timeout=TIMEOUT, max_retries=1)
+                             timeout=TIMEOUT, max_retries=RETRIES)
         model = os.environ["LLM_MODEL"]  # your deployment name
     else:
         from openai import OpenAI
         key_var, base_url, default_model = DEFAULTS[p]
         client = OpenAI(api_key=os.environ[key_var] if key_var else "ollama", base_url=base_url,
-                        timeout=TIMEOUT, max_retries=1)
+                        timeout=TIMEOUT, max_retries=RETRIES)
         model = os.getenv("LLM_MODEL", default_model)
     resp = client.chat.completions.create(
         model=model, temperature=0,

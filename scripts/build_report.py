@@ -227,6 +227,8 @@ if gpt.exists():
 gem = ROOT / "eval/results_gemini_subset.json"
 if gem.exists():
     g = json.loads(gem.read_text(encoding="utf-8"))
+    g["rows"] = [r for r in g["rows"] if not r.get("llm_error")]  # API errors are not Gemini answers
+if gem.exists() and g["rows"]:
     P("End-to-end test with Gemini (automatic). ", None).runs[0].bold = True
     P("The same claims run automatically through the app's Gemini integration (python eval/run_eval.py --claims ...):")
     T(["Claim", "Pattern", "Expert action", "Gemini action", "Agree", "Code cited", "Valid citations"],

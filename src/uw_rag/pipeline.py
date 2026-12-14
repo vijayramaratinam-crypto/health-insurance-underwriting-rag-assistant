@@ -45,7 +45,7 @@ def review(claim: dict, question: str = DEFAULT_QUESTION, k: int = 5, use_llm: b
             answer = parse_json(llm.chat(prompts.SYSTEM, user))
         except Exception as e:  # bad key, wrong deployment name, network... fall back, don't crash
             answer = offline_answer(checks, precedents)
-            answer["summary"] = (f"LLM call failed ({type(e).__name__}: {str(e)[:300]}). Check the values in .env. "
+            answer["summary"] = (f"LLM call failed ({type(e).__name__}: {str(e)[:300]}). A 503/429 means the service is busy or rate-limited (try again shortly); otherwise check .env. "
                                  "Showing the rules-only draft; you can still use the ChatGPT copy-paste below.")
     return {"claim_id": claim.get("claim_id"), "answer": answer, "prechecks": checks, "query": query,
             "precedents": [{"id": p["id"], "score": p["score"], "text": p["text"], "contrast": p.get("contrast", False)}

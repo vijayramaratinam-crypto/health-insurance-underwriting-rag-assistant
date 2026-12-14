@@ -59,7 +59,8 @@ def main(k: int = 5, ids: list[str] | None = None, sleep: float = 0.0):
         else:
             m["nonclean"] += 1
             m["flag_ok"] += bool(flags)
-        ok = a.get("recommended_action", "").startswith(ACTION[truth["status"]])
+        err = a.get("summary", "").startswith("LLM call failed")
+        ok = (not err) and a.get("recommended_action", "").startswith(ACTION[truth["status"]])
         m["action"] += ok
         if truth["reason_codes"]:
             m["code_n"] += 1
@@ -76,7 +77,7 @@ def main(k: int = 5, ids: list[str] | None = None, sleep: float = 0.0):
                      "precedents_same_pattern": sum(same), "expert_codes": [x["code"] for x in truth["reason_codes"]],
                      "code_cited": any(x["code"] in json.dumps(a) for x in truth["reason_codes"]) if truth["reason_codes"] else None,
                      "citations": cc["citations"], "invalid_citations": cc["invalid_claim_ids"] + cc["invalid_clauses"],
-                     "llm_error": a.get("summary", "").startswith("LLM call failed")})
+                     "llm_error": err})
         print(f"-> {a.get('recommended_action')} (expert: {ACTION[truth['status']]})"
               + ("  [LLM ERROR: " + a["summary"][:120] + "]" if rows[-1]["llm_error"] else ""), flush=True)
         write(m, rows, r["provider"], k, ids, quiet=True)  # partial results survive Ctrl+C
@@ -94,6 +95,7 @@ def write(m, rows, provider, k, ids, quiet=False):
         "reason_code_accuracy": round(m["code_ok"] / max(m["code_n"], 1), 3),
         "missing_doc_recall": round(m["doc_hit"] / max(m["doc_n"], 1), 3),
         "avg_latency_s": round(m["latency"] / n, 2),
+        "llm_errors (excluded from action accuracy as wrong)": sum(r.get("llm_error", False) for r in rows),
     }
     out = ROOT / "eval" / f"results_{provider}{'_subset' if ids else ''}.json"
     out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2), encoding="utf-8")
