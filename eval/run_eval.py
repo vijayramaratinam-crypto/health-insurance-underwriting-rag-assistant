@@ -38,8 +38,12 @@ def main(k: int = 5, ids: list[str] | None = None, sleep: float = 0.0):
                for x in (ROOT / "data/kb/claims.jsonl").read_text(encoding="utf-8").splitlines()}
     rows, m = [], {"hit": 0, "prec": 0.0, "flag_ok": 0, "nonclean": 0, "clean": 0, "clean_flag": 0,
                    "action": 0, "code_ok": 0, "code_n": 0, "doc_hit": 0, "doc_n": 0, "latency": 0.0}
-    for c in claims:
+    from uw_rag import llm
+    total = len(claims)
+    for i, c in enumerate(claims, 1):
         truth = c.pop("decision")
+        print(f"{i}/{total} {c['claim_id']} " + ("asking " + llm.provider() + " (up to 60 s)..." if llm.provider() != "offline"
+                                                 else "rules + retrieval..."), end=" ", flush=True)
         r = review(c, k=k)
         if sleep:
             time.sleep(sleep)
@@ -73,9 +77,16 @@ def main(k: int = 5, ids: list[str] | None = None, sleep: float = 0.0):
                      "code_cited": any(x["code"] in json.dumps(a) for x in truth["reason_codes"]) if truth["reason_codes"] else None,
                      "citations": cc["citations"], "invalid_citations": cc["invalid_claim_ids"] + cc["invalid_clauses"],
                      "llm_error": a.get("summary", "").startswith("LLM call failed")})
-    n = len(claims)
+        print(f"-> {a.get('recommended_action')} (expert: {ACTION[truth['status']]})"
+              + ("  [LLM ERROR: " + a["summary"][:120] + "]" if rows[-1]["llm_error"] else ""), flush=True)
+        write(m, rows, r["provider"], k, ids, quiet=True)  # partial results survive Ctrl+C
+    write(m, rows, r["provider"], k, ids)
+
+
+def write(m, rows, provider, k, ids, quiet=False):
+    n = len(rows)
     summary = {
-        "provider": r["provider"], "n_test_claims": n, "k": k,
+        "provider": provider, "n_test_claims": n, "k": k,
         "retrieval_hit@k": round(m["hit"] / n, 3), "retrieval_precision@k": round(m["prec"] / n, 3),
         "flag_recall": round(m["flag_ok"] / max(m["nonclean"], 1), 3),
         "clean_false_flag_rate": round(m["clean_flag"] / max(m["clean"], 1), 3),
@@ -84,9 +95,12 @@ def main(k: int = 5, ids: list[str] | None = None, sleep: float = 0.0):
         "missing_doc_recall": round(m["doc_hit"] / max(m["doc_n"], 1), 3),
         "avg_latency_s": round(m["latency"] / n, 2),
     }
-    out = ROOT / "eval" / f"results_{r['provider']}{'_subset' if ids else ''}.json"
+    out = ROOT / "eval" / f"results_{provider}{'_subset' if ids else ''}.json"
     out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2), encoding="utf-8")
+    if quiet:
+        return
     print(json.dumps(summary, indent=2))
+    print(f"Saved {out.relative_to(ROOT)}")
     for row in rows:
         if not row["correct"] or row.get("llm_error"):
             print("MISS", row)

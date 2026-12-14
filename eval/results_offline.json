@@ -10,7 +10,7 @@
     "action_accuracy": 1.0,
     "reason_code_accuracy": 1.0,
     "missing_doc_recall": 0.889,
-    "avg_latency_s": 0.5
+    "avg_latency_s": 0.53
   },
   "rows": [
     {
@@ -22,7 +22,12 @@
       "flags": [
         "Mandatory documents"
       ],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0002",
@@ -33,7 +38,14 @@
       "flags": [
         "Maternity waiting (24 months)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 5,
+      "expert_codes": [
+        "Excl18"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0003",
@@ -44,7 +56,14 @@
       "flags": [
         "Room rent cap (1% SI/day)"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0004",
@@ -53,7 +72,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 2
+      "precedents_same_pattern": 2,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0005",
@@ -64,7 +88,14 @@
       "flags": [
         "Pre-existing disease waiting (36 months)"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "Excl01"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0006",
@@ -75,7 +106,14 @@
       "flags": [
         "Non-payable items"
       ],
-      "precedents_same_pattern": 3
+      "precedents_same_pattern": 3,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0007",
@@ -86,7 +124,14 @@
       "flags": [
         "Provider eligible"
       ],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [
+        "Excl11"
+      ],
+      "code_cited": true,
+      "citations": 4,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0008",
@@ -95,7 +140,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0009",
@@ -104,7 +154,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 0
+      "precedents_same_pattern": 0,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0010",
@@ -115,7 +170,14 @@
       "flags": [
         "Planned admission pre-authorised"
       ],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0011",
@@ -126,7 +188,14 @@
       "flags": [
         "Pre-existing disease waiting (36 months)"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "Excl01"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0012",
@@ -137,7 +206,14 @@
       "flags": [
         "Cosmetic exclusion"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 5,
+      "expert_codes": [
+        "Excl08"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0013",
@@ -148,7 +224,14 @@
       "flags": [
         "Specified disease waiting (24 months)"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "Excl02"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0014",
@@ -159,7 +242,14 @@
       "flags": [
         "Initial 30-day waiting"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "Excl03"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0015",
@@ -168,7 +258,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 0
+      "precedents_same_pattern": 0,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0016",
@@ -177,7 +272,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 2
+      "precedents_same_pattern": 2,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0017",
@@ -186,7 +286,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 2
+      "precedents_same_pattern": 2,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0018",
@@ -197,7 +302,14 @@
       "flags": [
         "Room rent cap (1% SI/day)"
       ],
-      "precedents_same_pattern": 3
+      "precedents_same_pattern": 3,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0019",
@@ -206,7 +318,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 2
+      "precedents_same_pattern": 2,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0020",
@@ -215,7 +332,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0021",
@@ -226,7 +348,14 @@
       "flags": [
         "Non-payable items"
       ],
-      "precedents_same_pattern": 3
+      "precedents_same_pattern": 3,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0022",
@@ -237,7 +366,14 @@
       "flags": [
         "Pre-existing disease waiting (36 months)"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "Excl01"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0023",
@@ -248,7 +384,14 @@
       "flags": [
         "Specified disease waiting (24 months)"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "Excl02"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0024",
@@ -259,7 +402,14 @@
       "flags": [
         "Disclosure consistency"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "IIB16"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0025",
@@ -270,7 +420,14 @@
       "flags": [
         "Pre-existing disease waiting (36 months)"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "Excl01"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0026",
@@ -279,7 +436,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0027",
@@ -290,7 +452,14 @@
       "flags": [
         "Disclosure consistency"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "IIB16"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0028",
@@ -302,7 +471,14 @@
         "Pre-existing disease waiting (36 months)",
         "Specified disease waiting (24 months)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 5,
+      "expert_codes": [
+        "Excl01"
+      ],
+      "code_cited": true,
+      "citations": 4,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0029",
@@ -311,7 +487,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0030",
@@ -322,7 +503,14 @@
       "flags": [
         "Non-payable items"
       ],
-      "precedents_same_pattern": 2
+      "precedents_same_pattern": 2,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0031",
@@ -331,7 +519,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0032",
@@ -342,7 +535,14 @@
       "flags": [
         "Active line of treatment"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 5,
+      "expert_codes": [
+        "Excl04"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0033",
@@ -351,7 +551,12 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 0,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0034",
@@ -362,7 +567,12 @@
       "flags": [
         "Mandatory documents"
       ],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0035",
@@ -373,7 +583,12 @@
       "flags": [
         "Mandatory documents"
       ],
-      "precedents_same_pattern": 3
+      "precedents_same_pattern": 3,
+      "expert_codes": [],
+      "code_cited": null,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0036",
@@ -384,7 +599,14 @@
       "flags": [
         "Sum insured balance"
       ],
-      "precedents_same_pattern": 2
+      "precedents_same_pattern": 2,
+      "expert_codes": [
+        "IIB14"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0037",
@@ -395,7 +617,14 @@
       "flags": [
         "Filing within 30 days"
       ],
-      "precedents_same_pattern": 1
+      "precedents_same_pattern": 1,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0038",
@@ -406,7 +635,14 @@
       "flags": [
         "Non-payable items"
       ],
-      "precedents_same_pattern": 0
+      "precedents_same_pattern": 0,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0039",
@@ -417,7 +653,14 @@
       "flags": [
         "Room rent cap (1% SI/day)"
       ],
-      "precedents_same_pattern": 4
+      "precedents_same_pattern": 4,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     },
     {
       "claim_id": "CLM-T0040",
@@ -428,7 +671,14 @@
       "flags": [
         "Filing within 30 days"
       ],
-      "precedents_same_pattern": 0
+      "precedents_same_pattern": 0,
+      "expert_codes": [
+        "IIB20"
+      ],
+      "code_cited": true,
+      "citations": 3,
+      "invalid_citations": [],
+      "llm_error": false
     }
   ]
 }
