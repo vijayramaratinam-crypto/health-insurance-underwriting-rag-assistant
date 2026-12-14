@@ -41,13 +41,13 @@ def claim_to_text(c: dict, include_decision: bool = True) -> str:
 
 
 def load_claims(path: Path = KB_DIR / "claims.jsonl") -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def policy_chunks(path: Path = KB_DIR / "policy_wording.md") -> list[dict]:
     """One chunk per clause: every '##'/'###' block that has body text (not just a heading)."""
     chunks, section = [], ""
-    for block in re.split(r"\n(?=#{2,3} )", path.read_text())[1:]:
+    for block in re.split(r"\n(?=#{2,3} )", path.read_text(encoding="utf-8"))[1:]:
         lines = block.strip().splitlines()
         head = lines[0].lstrip("# ").strip()
         if block.startswith("## "):

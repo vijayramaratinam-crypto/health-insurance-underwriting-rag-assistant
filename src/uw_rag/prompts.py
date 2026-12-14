@@ -17,7 +17,9 @@ Rules:
 4. Prefer "raise_query" over "reject" when the issue is only missing information.
 5. You advise; the human underwriter decides. Flag human_review_needed=true for any rejection,
    any amount above Rs 1.5 lakh, or low confidence.
-6. Before answering, silently check: is each item cited? is anything contradicted by context?
+6. Precedents may include a CONTRAST CASE with a different outcome. Say which precedents the new
+   claim actually resembles on the decisive facts (dates, documents, amounts), not just the diagnosis.
+7. Before answering, silently check: is each item cited? is anything contradicted by context?
 Respond with a single JSON object and nothing else."""
 
 OUTPUT_SCHEMA = """{
@@ -53,6 +55,7 @@ def build_user_prompt(question, claim_text, prechecks, policy_chunks, precedent_
     pc = "\n".join(f"- [{p['result']}] {p['check']} (s.{p['clause']}): {p['detail']}"
                    + (f" -> suggested code {p['reason_code']}" if p.get("reason_code") else "") for p in prechecks)
     pol = "\n\n".join(c["text"] for c in policy_chunks)
-    pre = "\n\n".join(f"--- {c['id']} ---\n{c['text']}" for c in precedent_chunks)
+    pre = "\n\n".join(f"--- {c['id']}{' (CONTRAST CASE: different outcome)' if c.get('contrast') else ''} ---\n{c['text']}"
+                      for c in precedent_chunks)
     return USER.format(question=question, claim=claim_text, prechecks=pc, policy=pol,
                        precedents=pre, schema=OUTPUT_SCHEMA)

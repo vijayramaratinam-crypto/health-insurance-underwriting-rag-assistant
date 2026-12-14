@@ -10,9 +10,9 @@ from uw_rag import retriever  # noqa: E402
 from uw_rag.pipeline import build_query  # noqa: E402
 from uw_rag.rules import precheck  # noqa: E402
 
-claims = [json.loads(x) for x in (ROOT / "data/test/claims_test.jsonl").read_text().splitlines()]
+claims = [json.loads(x) for x in (ROOT / "data/test/claims_test.jsonl").read_text(encoding="utf-8").splitlines()]
 scen = {json.loads(x)["claim_id"]: json.loads(x)["decision"]["scenario_tag"]
-        for x in (ROOT / "data/kb/claims.jsonl").read_text().splitlines()}
+        for x in (ROOT / "data/kb/claims.jsonl").read_text(encoding="utf-8").splitlines()}
 rows = []
 for query_kind in ("claim facts only", "claim facts + pre-check flags"):
     for mode in ("dense", "bm25", "hybrid"):

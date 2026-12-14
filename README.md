@@ -3,6 +3,7 @@
 A Retrieval-Augmented Generation (RAG) assistant that helps a **new health-insurance underwriter** review a submitted claim, **list information gaps**, and identify **which parts of the claim should be rejected or deducted**. It learns from how expert underwriters decided **1,000 past claims** and cites the policy clause and precedents behind every point.
 
 > Built for *Assignment 1 – Generative AI: Pre-Trained Models* (job: Insurance Underwriter).
+> 🧭 **New here?** Read [How it works, file by file](docs/HOW_IT_WORKS.md).
 > 📄 **Report:** [Solution Design Document (PDF)](docs/Solution_Design_Document.pdf) · [Word](docs/Solution_Design_Document.docx)
 
 ![Architecture](docs/architecture.png)
@@ -19,7 +20,7 @@ A Retrieval-Augmented Generation (RAG) assistant that helps a **new health-insur
 
 1. **Rule pre-checks (Python):** checks mandatory documents, waiting periods, filing dates, the room-rent cap, sum-insured balance, disclosure and the provider. These are verified facts, so the LLM never does date arithmetic.
 2. **Query construction:** builds the search query from the claim facts plus any *flagged* checks, so retrieval finds claims with the same *problem*.
-3. **Hybrid retrieval:** dense search (MiniLM embeddings in ChromaDB) and BM25 keyword search, fused with Reciprocal Rank Fusion, with a boost for the same diagnosis. It returns the top 5 past claims and the relevant policy clauses.
+3. **Hybrid retrieval:** dense search (MiniLM embeddings in ChromaDB) and BM25 keyword search, fused with Reciprocal Rank Fusion, with a boost for the same diagnosis. It returns the top 5 past claims, including one *contrast case* with a different outcome whenever the top 5 would otherwise all share one outcome, and the relevant policy clauses.
 4. **Grounded prompt:** includes a role, strict grounding rules, the verified facts, the clauses, the precedents and a JSON output schema.
 5. **LLM answer:** lists information gaps, rejectable parts with IRDAI reason codes, the recommended action, a confidence level and a human-review flag. Every point cites clauses and claim IDs.
 
@@ -62,7 +63,7 @@ python eval/retrieval_ablation.py  # dense vs BM25 vs hybrid       -> eval/retri
 ```
 | Metric (rules + retrieval, offline) | Result |
 |---|---|
-| Retrieval hit@5 / precision@5 | 0.80 / 0.545 |
+| Retrieval hit@5 / precision@5 | 0.90 / 0.51 |
 | Recommended action = expert action | 1.00 |
 | Reason code = expert code | 1.00 |
 | Missing-document recall | 0.89 |

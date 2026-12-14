@@ -26,8 +26,8 @@ def review(claim: dict, question: str = DEFAULT_QUESTION, k: int = 5, use_llm: b
     t0 = time.time()
     checks = precheck(claim)
     query = build_query(claim, checks)
-    precedents = retriever.search(query, k=k, doc_type="claim", icd10=claim["diagnosis"]["icd10"],
-                                  exclude_id=claim.get("claim_id"))
+    precedents = diversify(retriever.search(query, k=k * 4, doc_type="claim", icd10=claim["diagnosis"]["icd10"],
+                                            exclude_id=claim.get("claim_id")), k)
     # Policy clauses: those named by flagged checks + top semantic matches for the question.
     flagged = {c["clause"].split("/")[0] for c in checks if c["result"] == "FLAG"}
     pol_by_clause = {p["meta"]["clause"]: p for p in policy_chunks()}
@@ -44,10 +44,24 @@ def review(claim: dict, question: str = DEFAULT_QUESTION, k: int = 5, use_llm: b
         raw = llm.chat(prompts.SYSTEM, user)
         answer = parse_json(raw)
     return {"answer": answer, "prechecks": checks, "query": query,
-            "precedents": [{"id": p["id"], "score": p["score"], "text": p["text"]} for p in precedents],
+            "precedents": [{"id": p["id"], "score": p["score"], "text": p["text"], "contrast": p.get("contrast", False)}
+                           for p in precedents],
             "policy": [p["id"] for p in policy], "system_prompt": prompts.SYSTEM, "user_prompt": user,
             "prompt_chars": len(prompts.SYSTEM) + len(user),
             "latency_s": round(time.time() - t0, 2), "provider": llm.provider()}
+
+
+def diversify(candidates: list[dict], k: int) -> list[dict]:
+    """Outcome diversity: if the top-k precedents all share one decision status, swap the last one for the
+    best-ranked precedent with a different status, so the LLM sees a contrast case (e.g. a comparable
+    approval next to rejections) and must explain which one the new claim resembles."""
+    top = candidates[:k]
+    statuses = {c["meta"]["status"] for c in top}
+    if len(statuses) == 1:
+        contrast = next((c for c in candidates[k:] if c["meta"]["status"] not in statuses), None)
+        if contrast:
+            top = top[:-1] + [{**contrast, "contrast": True}]
+    return top
 
 
 def parse_json(raw: str) -> dict:
@@ -83,7 +97,8 @@ def offline_answer(checks, precedents) -> dict:
            for c in flags if c["check"] != "Mandatory documents"]
     hard = [r for r in rej if r["part"] not in PARTIAL]
     action = ("reject" if hard else "partially_approve" if rej else "raise_query" if gaps else "approve")
-    return {"summary": f"{len(flags)} pre-check flag(s). LLM disabled (offline mode).",
+    return {"summary": f"Rules-only draft: {len(flags)} pre-check(s) flagged. No LLM was used, so there is no "
+                       "reasoning over precedents yet; copy the prompt in section 4 into ChatGPT for the full review.",
             "information_gaps": gaps, "rejectable_parts": rej, "recommended_action": action,
-            "confidence": "low", "human_review_needed": True,
-            "answer_to_question": "Offline mode: set LLM_PROVIDER in .env for a reasoned answer."}
+            "confidence": "n/a (rules only)", "human_review_needed": True,
+            "answer_to_question": ""}

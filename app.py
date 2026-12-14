@@ -35,7 +35,7 @@ if not (INDEX_DIR / "chroma.sqlite3").exists():
 
 @st.cache_data
 def test_claims():
-    return [json.loads(x) for x in (ROOT / "data/test/claims_test.jsonl").read_text().splitlines()]
+    return [json.loads(x) for x in (ROOT / "data/test/claims_test.jsonl").read_text(encoding="utf-8").splitlines()]
 
 
 def show_answer(a: dict):
@@ -88,9 +88,10 @@ with tab_review:
             st.caption(f"Search query: {res['query']}")
             st.write("Policy clauses: " + ", ".join(res["policy"]))
             for p in res["precedents"]:
-                with st.expander(f"{p['id']}  (RRF score {p['score']})"):
+                tag = "  ·  contrast case (different outcome)" if p.get("contrast") else ""
+                with st.expander(f"{p['id']}  (RRF score {p['score']}){tag}"):
                     st.text(p["text"])
-        st.subheader("3. Assistant answer")
+        st.subheader("3. Assistant answer" if res["provider"] != "offline" else "3. Rules-only draft (no LLM used)")
         show_answer(res["answer"])
         st.caption(f"Retrieval + checks latency {res['latency_s']} s  ·  prompt size ~{res['prompt_chars'] // 4:,} tokens")
 

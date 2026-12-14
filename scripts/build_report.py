@@ -10,8 +10,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-ev = json.loads((ROOT / "eval/results_offline.json").read_text())["summary"]
-ablation = [l for l in (ROOT / "eval/retrieval_ablation.md").read_text().splitlines() if l.startswith("| claim")]
+ev = json.loads((ROOT / "eval/results_offline.json").read_text(encoding="utf-8"))["summary"]
+ablation = [l for l in (ROOT / "eval/retrieval_ablation.md").read_text(encoding="utf-8").splitlines() if l.startswith("| claim")]
 
 doc = Document()
 for s in doc.sections:
@@ -177,6 +177,7 @@ B([("Query construction (query rewriting): ", "the search query is built from cl
    ("Hybrid search: ", "dense embeddings capture meaning; BM25 captures exact terms (ICD-10 codes, 'room rent', 'pre-authorisation'); fused with RRF."),
    ("Metadata boost: ", "same diagnosis family precedents get a small score boost; self-matches are excluded."),
    ("Targeted policy retrieval: ", "clauses named by flagged checks are always included, plus top semantic matches for the question."),
+   ("Outcome diversity (contrast case): ", "if all top-5 precedents share one outcome, the 5th is swapped for the best-ranked precedent with a different outcome, so the model must explain which cases the new claim really resembles. This raised hit@5 from 0.80 to 0.90."),
    ("Case-level chunking: ", "a decision is never split from its facts, avoiding 'orphan' rationales.")])
 P("Measured effect (retrieval ablation on the 40 held-out claims; precision@5 = share of the 5 retrieved precedents with "
   "the same decision pattern as the test claim):", None)

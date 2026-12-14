@@ -26,9 +26,9 @@ ACTION = {"approved": "approve", "partially_approved": "partially_approve",
 
 
 def main(k: int = 5):
-    claims = [json.loads(x) for x in (ROOT / "data/test/claims_test.jsonl").read_text().splitlines()]
+    claims = [json.loads(x) for x in (ROOT / "data/test/claims_test.jsonl").read_text(encoding="utf-8").splitlines()]
     scen_of = {json.loads(x)["claim_id"]: json.loads(x)["decision"]["scenario_tag"]
-               for x in (ROOT / "data/kb/claims.jsonl").read_text().splitlines()}
+               for x in (ROOT / "data/kb/claims.jsonl").read_text(encoding="utf-8").splitlines()}
     rows, m = [], {"hit": 0, "prec": 0.0, "flag_ok": 0, "nonclean": 0, "clean": 0, "clean_flag": 0,
                    "action": 0, "code_ok": 0, "code_n": 0, "doc_hit": 0, "doc_n": 0, "latency": 0.0}
     for c in claims:
@@ -72,7 +72,7 @@ def main(k: int = 5):
         "avg_latency_s": round(m["latency"] / n, 2),
     }
     out = ROOT / "eval" / f"results_{r['provider']}.json"
-    out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2))
+    out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     for row in rows:
         if not row["correct"]:

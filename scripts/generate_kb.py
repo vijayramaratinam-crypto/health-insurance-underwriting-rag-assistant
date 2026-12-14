@@ -235,7 +235,7 @@ def main():
     a = ap.parse_args()
     random.seed(a.seed)
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    with a.out.open("w") as f:
+    with a.out.open("w", encoding="utf-8") as f:
         for i in range(1, a.n + 1):
             f.write(json.dumps(make_claim(i, a.prefix)) + "\n")
     print(f"Wrote {a.n} claims -> {a.out}")

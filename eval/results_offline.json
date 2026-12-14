@@ -3,8 +3,8 @@
     "provider": "offline",
     "n_test_claims": 40,
     "k": 5,
-    "retrieval_hit@k": 0.8,
-    "retrieval_precision@k": 0.545,
+    "retrieval_hit@k": 0.9,
+    "retrieval_precision@k": 0.51,
     "flag_recall": 1.0,
     "clean_false_flag_rate": 0.0,
     "action_accuracy": 1.0,
@@ -64,7 +64,7 @@
       "flags": [
         "Pre-existing disease waiting (36 months)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0006",
@@ -95,7 +95,7 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0009",
@@ -126,7 +126,7 @@
       "flags": [
         "Pre-existing disease waiting (36 months)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0012",
@@ -148,7 +148,7 @@
       "flags": [
         "Specified disease waiting (24 months)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0014",
@@ -159,7 +159,7 @@
       "flags": [
         "Initial 30-day waiting"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0015",
@@ -215,7 +215,7 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 0
+      "precedents_same_pattern": 1
     },
     {
       "claim_id": "CLM-T0021",
@@ -237,7 +237,7 @@
       "flags": [
         "Pre-existing disease waiting (36 months)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0023",
@@ -248,7 +248,7 @@
       "flags": [
         "Specified disease waiting (24 months)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0024",
@@ -259,7 +259,7 @@
       "flags": [
         "Disclosure consistency"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0025",
@@ -270,7 +270,7 @@
       "flags": [
         "Pre-existing disease waiting (36 months)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0026",
@@ -279,7 +279,7 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 0
+      "precedents_same_pattern": 1
     },
     {
       "claim_id": "CLM-T0027",
@@ -290,7 +290,7 @@
       "flags": [
         "Disclosure consistency"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0028",
@@ -331,7 +331,7 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 0
+      "precedents_same_pattern": 1
     },
     {
       "claim_id": "CLM-T0032",
@@ -351,7 +351,7 @@
       "assistant": "approve",
       "correct": true,
       "flags": [],
-      "precedents_same_pattern": 0
+      "precedents_same_pattern": 1
     },
     {
       "claim_id": "CLM-T0034",
@@ -417,7 +417,7 @@
       "flags": [
         "Room rent cap (1% SI/day)"
       ],
-      "precedents_same_pattern": 5
+      "precedents_same_pattern": 4
     },
     {
       "claim_id": "CLM-T0040",
