@@ -84,7 +84,7 @@ t.add_run("Solution Design Document  |  Assignment 1 - Generative AI: Pre-Traine
 H("1. Executive summary")
 P("A new health-insurance underwriter must check every submitted claim against the policy wording, spot missing "
   "documents and identify which parts of the claim are not payable. Experts do this from years of precedent; new "
-  "joiners do not have it. We designed a Retrieval-Augmented Generation (RAG) assistant that retrieves how expert "
+  "joiners do not have it. I designed a Retrieval-Augmented Generation (RAG) assistant that retrieves how expert "
   "underwriters decided similar past claims, combines this with the relevant policy clauses and code-verified facts, "
   "and drafts a cited, structured review: information gaps, rejectable or deductible parts with standard reason codes, "
   "a recommended action and a human-review flag. A working prototype (Python, ChromaDB, Streamlit, ChatGPT) and a "
@@ -96,7 +96,7 @@ P("GenAI (with retrieval and simple rule checks) can do most of the reading, cro
 T(["GenAI CAN do", "GenAI can NOT (reliably) do"], [
     ["Read a claim and compare documents against the policy checklist", "Take legal / financial responsibility for a rejection"],
     ["Find similar past claims and explain how experts decided them", "Verify authenticity of documents or detect forged bills on its own"],
-    ["Draft gap lists and query letters in plain English", "Exact date / amount arithmetic without tools (we compute these in code)"],
+    ["Draft gap lists and query letters in plain English", "Exact date / amount arithmetic without tools (I compute these in code)"],
     ["Map issues to policy clauses and standard IRDAI reason codes", "Judge borderline medical necessity as a doctor would"],
     ["Summarise long discharge summaries; answer 'how was this handled before?'", "Know rules that are not in its KB (new circulars, insurer-specific endorsements)"],
 ], widths=[8.5, 8.5])
@@ -112,7 +112,7 @@ T(["Option", "Assessment", "Decision"], [
 
 # ---------------------------------------------------------------- 3
 H("3. Knowledge base (KB) and sample query format")
-P("Real claim files with underwriter notes are confidential, and no public Indian claim-level dataset exists. We therefore "
+P("Real claim files with underwriter notes are confidential, and no public Indian claim-level dataset exists. I therefore "
   "built a synthetic but standards-grounded KB with a reproducible generator (scripts/generate_kb.py):")
 B([("Reason codes: ", "IRDAI standard exclusion codes as published in the ABDM/NHCX FHIR value set (e.g. Excl01 Pre-existing "
     "diseases, Excl02 Specified-disease waiting, Excl08 Cosmetic, IIB14 Sum insured exhausted, IIB16 Suppression of material information)."),
@@ -184,7 +184,7 @@ P("Measured effect (retrieval ablation on the 40 held-out claims; precision@5 = 
   "the same decision pattern as the test claim):", None)
 T(["Query", "Retriever", "Diagnosis boost", "Precision@5"], [l.strip("|").split("|") for l in ablation], widths=[6, 3, 3.5, 3])
 P("Adding flagged checks to the query nearly doubles retrieval precision (0.29 -> 0.55-0.61). BM25 is strongest on this "
-  "templated synthetic text; we keep hybrid as default because real, free-text discharge summaries favour dense retrieval. "
+  "templated synthetic text; I keep hybrid as default because real, free-text discharge summaries favour dense retrieval. "
   "Further options from the literature: cross-encoder re-ranking, HyDE, multi-query expansion, GraphRAG over clause "
   "cross-references, and corrective RAG (re-retrieve when confidence is low).")
 
@@ -192,7 +192,7 @@ P("Adding flagged checks to the query nearly doubles retrieval precision (0.29 -
 H("6. Trying it out and results")
 P("The prototype runs locally with `streamlit run app.py`. The underwriter picks (or pastes) a claim and a question; the app "
   "shows the pre-checks, the retrieved precedents and clauses, the answer, and the exact grounded prompt with a copy button. "
-  "No API key is required: the prompt was pasted into ChatGPT, which returned the structured review (screenshots in the "
+  "No API key is required: I pasted the prompt into ChatGPT, which returned the structured review (screenshots in the "
   "appendix). Setting LLM_PROVIDER in .env runs the same flow automatically on Azure OpenAI, OpenAI or a local Ollama model.")
 T(["Metric (40 held-out claims, rules + retrieval layer)", "Result"], [
     ["Retrieval hit@5 (>=1 precedent with the same decision pattern)", ev["retrieval_hit@k"]],
@@ -208,8 +208,8 @@ gpt = ROOT / "eval/chatgpt_results.md"
 if gpt.exists():
     lines = gpt.read_text(encoding="utf-8").splitlines()
     P("End-to-end test with ChatGPT. ", None).runs[0].bold = True
-    P("Held-out claims covering different decision patterns were reviewed in ChatGPT with the app's grounded prompt; "
-      "replies were saved from the app and scored by eval/score_chatgpt_runs.py against the expert answer key. The "
+    P("I reviewed five held-out claims covering different decision patterns in ChatGPT with the app's grounded prompt; "
+      "I saved the replies from the app and scored them with eval/score_chatgpt_runs.py against the expert answer key. The "
       "citation checker (src/uw_rag/checks.py) verifies that every clause and past-claim ID ChatGPT cited was actually "
       "in the context it was given (a direct hallucination test).")
     T([h.strip() for h in lines[0].strip("|").split("|")],
@@ -218,7 +218,7 @@ if gpt.exists():
     if any("CLM-T0024 | non_disclosure | reject | raise_query" in l for l in lines):
         P("The one disagreement (CLM-T0024, undeclared diabetes): ChatGPT found the non-disclosure, cited IIB16 and clause "
           "9.1, and flagged human review, but asked for the proposal form and past treatment records before rejecting, "
-          "where the expert rejected directly. This is the more cautious step our prompt asks for (rule 4) and arguably "
+          "where the expert rejected directly. This is the more cautious step my prompt asks for (rule 4) and arguably "
           "fairer, since a repudiation for non-disclosure must be evidenced; it shows why the human keeps the final say.")
 P("Honest reading: the rule layer scores near-perfectly because the synthetic KB was generated from the same policy rules. "
   "On real claims the rules would only cover the structured part; the value of the LLM is in reading free text, explaining "
