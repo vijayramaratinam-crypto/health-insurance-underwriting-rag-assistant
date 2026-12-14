@@ -34,7 +34,23 @@ def model_name() -> str:
     return os.getenv("LLM_MODEL") or DEFAULTS.get(p, (None, None, "?"))[2]
 
 
+DAILY_CAP = int(os.getenv("LLM_DAILY_CAP", "100"))  # protects a shared (hosted) key's free quota
+
+
+def _take_quota() -> None:
+    """Count calls per day in a temp file; refuse politely once the cap is reached."""
+    import datetime
+    import tempfile
+    from pathlib import Path
+    f = Path(tempfile.gettempdir()) / f"uw_rag_llm_calls_{datetime.date.today()}.txt"
+    used = int(f.read_text()) if f.exists() else 0
+    if used >= DAILY_CAP:
+        raise RuntimeError(f"daily LLM cap of {DAILY_CAP} calls reached for this demo")
+    f.write_text(str(used + 1))
+
+
 def chat(system: str, user: str) -> str:
+    _take_quota()
     p = provider()
     if p == "azure":
         from openai import AzureOpenAI

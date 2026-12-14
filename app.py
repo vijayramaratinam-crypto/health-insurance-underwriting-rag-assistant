@@ -10,12 +10,30 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 load_dotenv(ROOT / ".env")
+import os  # noqa: E402
+
+try:  # Streamlit Community Cloud: the key lives in the app's Secrets, never in the repo
+    for _k, _v in st.secrets.items():
+        os.environ.setdefault(_k, str(_v))
+except Exception:
+    pass
 
 from uw_rag import llm  # noqa: E402
 from uw_rag.checks import citation_check  # noqa: E402
 from uw_rag.kb import INDEX_DIR, build_index, load_claims  # noqa: E402
 from ui_form import claim_entry_form  # noqa: E402
 from uw_rag.pipeline import DEFAULT_QUESTION, parse_json, review  # noqa: E402
+
+CACHE_DIR = ROOT / "eval" / "chatgpt_runs"  # saved real LLM reviews, served instantly for sample claims
+
+
+def cached_answer(claim_id: str, question: str):
+    f = CACHE_DIR / f"{claim_id}.json"
+    if f.exists():
+        run = json.loads(f.read_text(encoding="utf-8"))
+        if run.get("question") == question:
+            return run["answer"]
+    return None
 
 SAMPLE_QUESTIONS = [
     DEFAULT_QUESTION,
@@ -102,15 +120,26 @@ with tab_review:
         if not (ROOT / ".env").exists():
             st.warning("No .env file found next to app.py (Windows Notepad may have saved it as .env.txt). "
                        "Running without an LLM.")
-        st.info(f"LLM: **{mode}**" + (f" · model/deployment **{llm.model_name()}** (called automatically)" if mode != "offline"
-                                       else " · no API key set: copy the prompt into ChatGPT below."))
+        st.info(f"LLM: **{mode}**" + (f" · model **{llm.model_name()}** (called automatically, limit {llm.DAILY_CAP} calls/day)"
+                                       if mode != "offline" else " · no API key set: sample claims with a saved review "
+                                       "still show it; otherwise copy the prompt into ChatGPT below."))
+        if source == "Sample test claim" and cached_answer(claim.get("claim_id", ""), q) and mode != "offline":
+            st.session_state["force_live"] = st.checkbox(
+                f"Ask {mode} live instead of showing the saved review (free tiers are rate-limited)", value=False)
+        else:
+            st.session_state["force_live"] = False
         go = st.button("Review claim", type="primary")
 
     if go or (qp.get("run") and "res" not in st.session_state):
         msg = ("Checking rules and retrieving precedents..." if mode == "offline"
                else f"Asking {mode} ({llm.model_name()}) - usually 5-30 seconds...")
-        with st.spinner(msg):
-            st.session_state["res"] = review(claim, q)
+        cached = cached_answer(claim.get("claim_id", ""), q) if source == "Sample test claim" else None
+        live = st.session_state.get("force_live", False)
+        with st.spinner("Loading saved review..." if cached and not live else msg):
+            res_new = review(claim, q, use_llm=not (cached and not live))
+            if cached and not live:
+                res_new["answer"], res_new["provider"] = cached, "cached"
+            st.session_state["res"] = res_new
     res = st.session_state.get("res")
     if res:
         with right:
@@ -123,7 +152,9 @@ with tab_review:
                 tag = "  ·  contrast case (different outcome)" if p.get("contrast") else ""
                 with st.expander(f"{p['id']}  (RRF score {p['score']}){tag}"):
                     st.text(p["text"])
-        st.subheader("3. Assistant answer" if res["provider"] != "offline" else "3. Rules-only draft (no LLM used)")
+        st.subheader({"offline": "3. Rules-only draft (no LLM used)",
+                      "cached": "3. Assistant answer (saved review from a real LLM run, shown instantly)"}
+                     .get(res["provider"], f"3. Assistant answer ({res['provider']}, live)"))
         show_answer(res["answer"])
         if res["provider"] != "offline" and not res["answer"].get("summary", "").startswith("LLM call failed"):
             cc0 = citation_check(res["answer"], res)
