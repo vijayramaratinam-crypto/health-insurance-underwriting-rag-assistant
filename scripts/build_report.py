@@ -135,8 +135,7 @@ code.add_run('{"claim_id": "CLM-0042", "policy": {"plan": "Classic", "sum_insure
              ' "decision": {"status": "rejected | approved | partially_approved | query_raised", "amount_approved": 0,\n'
              '   "reason_codes": [{"code": "Excl02", "description": "Specified disease/procedure waiting period"}],\n'
              '   "information_gaps": [...], "underwriter_rationale": "TKR is on the specified-disease list ... (Policy 4.2)"}}').font.size = Pt(7.5)
-P(bold_lead="Query format. ", text="Input = (a) the new claim in the same JSON format without the decision block (in production produced by "
-  "OCR/IDP from the PDF file) and (b) a free-text question. Output = a JSON object: summary, information_gaps[gap, why, clause, "
+P(bold_lead="Query format. ", text="Input = (a) the new claim in the same JSON format without the decision block and (b) a free-text question. Output = a JSON object: summary, information_gaps[gap, why, clause, "
   "precedent_claims], rejectable_parts[part, amount, reason, reason_code, clause, precedent_claims], recommended_action, "
   "confidence, human_review_needed, answer_to_question. Sample queries supported:")
 B(["\"What parts of claims like this one should be rejected?\" (assignment sample query)",
@@ -190,7 +189,11 @@ P("Adding flagged checks to the query nearly doubles retrieval precision (0.29 -
 
 # ---------------------------------------------------------------- 6
 H("6. Trying it out and results")
-P("The prototype runs locally with `streamlit run app.py`. The underwriter picks (or pastes) a claim and a question; the app "
+P("The prototype runs locally with `streamlit run app.py`. The underwriter picks a sample claim or enters a new one in a "
+  "plain form (dropdowns, dates, amounts and a document checklist, with friendly validation), so nobody has to write JSON; "
+  "the form builds the claim record behind the scenes. In production these fields would be pre-filled automatically: "
+  "uploaded PDFs and scans pass through OCR (e.g. Azure Document Intelligence) and an LLM extraction step into the same "
+  "schema, and the underwriter only confirms or corrects them. The underwriter then picks a question; the app "
   "shows the pre-checks, the retrieved precedents and clauses, the answer, and the exact grounded prompt with a copy button. "
   "No API key is required: I pasted the prompt into ChatGPT, which returned the structured review (screenshots in the "
   "appendix). Setting LLM_PROVIDER in .env runs the same flow automatically on Azure OpenAI, OpenAI or a local Ollama model.")

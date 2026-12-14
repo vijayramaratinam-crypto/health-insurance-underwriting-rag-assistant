@@ -14,6 +14,7 @@ load_dotenv(ROOT / ".env")
 from uw_rag import llm  # noqa: E402
 from uw_rag.checks import citation_check  # noqa: E402
 from uw_rag.kb import INDEX_DIR, build_index, load_claims  # noqa: E402
+from ui_form import claim_entry_form  # noqa: E402
 from uw_rag.pipeline import DEFAULT_QUESTION, parse_json, review  # noqa: E402
 
 SAMPLE_QUESTIONS = [
@@ -60,15 +61,36 @@ with tab_review:
     left, right = st.columns([1, 1])
     with left:
         claims = test_claims()
-        labels = [f"{c['claim_id']} - {c['diagnosis']['description']} ({c['claim_type']})" for c in claims]
         qp = st.query_params  # e.g. ?claim=CLM-T0003&run=1 opens a claim and reviews it (handy for demos)
-        start = next((i for i, c in enumerate(claims) if c["claim_id"] == qp.get("claim")), 0)
-        idx = st.selectbox("New claim to review (held-out test claims)", range(len(claims)), index=start,
-                           format_func=lambda i: labels[i])
-        claim = {k: v for k, v in claims[idx].items() if k != "decision"}  # hide the answer key
-        pasted = st.text_area("...or paste a claim JSON", height=80, placeholder='{"claim_id": ...}')
-        if pasted.strip():
-            claim = json.loads(pasted)
+        source = st.radio("Claim to review", ["Sample test claim", "Enter a new claim", "Paste JSON (advanced)"],
+                          horizontal=True)
+        claim = None
+        if source == "Sample test claim":
+            labels = [f"{c['claim_id']} - {c['diagnosis']['description']} ({c['claim_type']})" for c in claims]
+            start = next((i for i, c in enumerate(claims) if c["claim_id"] == qp.get("claim")), 0)
+            idx = st.selectbox("Held-out test claim", range(len(claims)), index=start, format_func=lambda i: labels[i])
+            claim = {k: v for k, v in claims[idx].items() if k != "decision"}  # hide the answer key
+        elif source == "Enter a new claim":
+            st.caption("Fill in what the claim file says. In production these fields would be pre-filled "
+                       "automatically from the uploaded PDFs (OCR + extraction).")
+            new_claim = claim_entry_form()
+            if new_claim:
+                st.session_state["form_claim"] = new_claim
+                st.success("Claim captured. Click **Review claim** below.")
+            claim = st.session_state.get("form_claim")
+        else:
+            pasted = st.text_area("Paste a claim JSON (same format as data/test/claims_test.jsonl)", height=120)
+            if pasted.strip():
+                parsed = parse_json(pasted)
+                missing = [k for k in ("claim_type", "diagnosis", "policy", "line_items", "documents_submitted")
+                           if k not in parsed]
+                if missing:
+                    st.error("This JSON is missing: " + ", ".join(missing) + ". Tip: use 'Enter a new claim' instead.")
+                else:
+                    claim = parsed
+        if claim is None:
+            st.info("Choose or enter a claim to continue.")
+            st.stop()
         with st.expander("Claim details"):
             st.json(claim)
         q = st.selectbox("Question", SAMPLE_QUESTIONS)

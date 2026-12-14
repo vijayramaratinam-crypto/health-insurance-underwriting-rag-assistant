@@ -47,7 +47,7 @@ cp .env.example .env                                     # default LLM_PROVIDER=
 streamlit run app.py
 ```
 The first run builds the vector index, which takes about a minute. Then:
-1. Pick a test claim and a question, then click **Review claim**.
+1. Pick a sample test claim, or choose **Enter a new claim** and fill in the simple form (no JSON needed). Pick a question, then click **Review claim**.
 2. See the pre-checks, the retrieved precedents and clauses, and a draft answer.
 3. Copy the prompt from section 4 into [ChatGPT](https://chatgpt.com) to get the full reasoned answer. You can paste ChatGPT's reply back into the app to view it.
 
