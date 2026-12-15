@@ -304,8 +304,10 @@ H("Appendix - Screenshots of the working solution")
 shots = [("review_non_disclosure.png", "App (no-key view) on a non-disclosure case: pre-checks flag an undeclared chronic condition; precedents and clause 9.1 retrieved."),
          ("chatgpt_answer.png", "Grounded prompt pasted into ChatGPT and its structured answer."),
          ("chatgpt_in_app.png", "ChatGPT's reply rendered in the app with the citation check and the expert's decision for comparison."),
+         ("gemini_live.png", "Live deployed app (Streamlit Community Cloud) with Gemini answering live on CLM-T0001: raise query, matching the expert."),
          ("review_room_rent.png", "Room-rent cap case: proportionate deduction identified (partially approve).")]
-shots = [(i, c) for i, c in shots if (ROOT / "docs/screenshots" / i).exists()][:3]  # 3-page appendix limit
+shots = [(i, c) for i, c in shots if (ROOT / "docs/screenshots" / i).exists()]
+shots = [x for x in shots if x[0] != "review_room_rent.png" or len(shots) < 4][:4]  # keep appendix within 3 pages
 for n, (img, cap) in enumerate(shots, 1):
     cap = f"A{n}. {cap}"
     f = ROOT / "docs/screenshots" / img
